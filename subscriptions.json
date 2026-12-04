@@ -1,3 +1,4 @@
+
 {
   "codes": {
     "4829-7315": {
@@ -22,6 +23,356 @@
       "premium_1": "y",
       "premium_2": "y",
       "expires": "2030-12-07 11:59 PM",
+      "status": "active"
+    },
+
+    "9296-9156": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "2474-9387": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "3151-1079": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8821-3243": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8809-9577": {
+      "premium_1": "y",
+      "premium_2": "y",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8829-5470": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "4672-3759": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "9342-4434": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "1451-2630": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "3702-1216": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "2813-8736": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "6490-2970": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "9084-8547": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7769-6430": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "2239-8728": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7850-7329": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "6214-1176": {
+      "premium_1": "y",
+      "premium_2": "y",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "2659-5091": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "5685-3113": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "3770-7808": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "1104-1024": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "1249-3309": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "5956-5816": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "1579-3712": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7657-9916": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7317-2258": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "5170-2485": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "4618-8585": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "5851-9237": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "6812-1714": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8313-7387": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8279-1502": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "2689-9523": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "4281-6279": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "5554-9036": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "6994-5487": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "4848-7273": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "3587-4846": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8381-6355": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "1800-6994": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7646-6761": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8650-2483": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "8403-5026": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "5997-4173": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7960-7420": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "3502-9056": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "6705-8754": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "6657-6138": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "7933-1306": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2026-12-11 11:59 PM",
+      "status": "active"
+    },
+
+    "2491-3432": {
+      "premium_1": "y",
+      "premium_2": "y",
+      "expires": "2026-12-11 11:59 PM",
       "status": "active"
     }
   }
