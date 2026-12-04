@@ -17,13 +17,19 @@
       {
         "id": "server_2",
         "name": "Secondary",
-        "url": " http://furat4kpro.com:8080",
+        "url": "http://furat4kpro.com:8080",
         "enabled": true
       },
       {
         "id": "server_3",
         "name": "Tertiary",
         "url": "http://tv.nv2.info/",
+        "enabled": true
+      },
+      {
+        "id": "server_4",
+        "name": "Fourth",
+        "url": "http://mar10.sbs",
         "enabled": true
       }
     ]
