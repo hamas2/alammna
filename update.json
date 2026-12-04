@@ -3,11 +3,11 @@
   "update": {
     "enabled": true,
     "force_update": true,
-    "version": "3.5.3",
-    "versionCode": 39,
+    "version": "3.5.4",
+    "versionCode": 40,
     "title": "يتوفر تحديث جديد",
-    "message": "يتضمن هذا التحديث تحسينات طفيفة في الأداء وسرعة الاستجابة.\n\nتم تطوير تجربة تفعيل الاشتراكات وإصلاح بعض الأخطاء البسيطة.\n\nنوصي بالتحديث للحصول على أفضل تجربة مشاهدة وأكثر استقرارا.",
-    "download_url": "https://github.com/iraqmaxpro2/iraq-max-pro-app/raw/refs/heads/main/abb/alammna+.apk",
+    "message": "يتضمن هذا التحديث تحسينات طفيفة في الأداء وسرعة الاستجابة.\n\nإصلاحات في تسجيل اشتراك مدفوع.\n\nنوصي بالتحديث للحصول على أفضل تجربة مشاهدة وأكثر استقرارا.",
+    "download_url": "https://github.com/hamas2/alammna/releases/download/v3.5.4/Alammna%2B.apk",
     "button_text": "حدث التطبيق الان",
     "telegram": {
       "enabled": true,
