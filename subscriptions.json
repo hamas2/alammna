@@ -1,42 +1,28 @@
 {
-  "f0dffff4167813b5": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2026-12-26 11:59 PM"
-  },
-  "c263f5351b0cc0a8": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2027-01-26 11:59 PM"
-  },
-  "d8c5c75f62d30a1e": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2027-12-07 11:59 PM"
-  },
-  "cc31a5a109d233f0": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2030-12-07 11:59 PM"
-  },
-  "206ab8ad647c1bd8": {
-    "premium_1": "y",
-    "premium_2": "n",
-    "expires": "2026-12-07 11:59 PM"
-  },
-  "NEW_DEVICE_ID_4": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2026-12-07 11:59 PM"
-  },
-  "NEW_DEVICE_ID_5": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2026-12-07 11:59 PM"
-  },
-  "NEW_DEVICE_ID_6": {
-    "premium_1": "y",
-    "premium_2": "y",
-    "expires": "2026-12-07 11:59 PM"
+  "codes": {
+    "4829-7315": {
+      "premium_1": "y",
+      "premium_2": "y",
+      "expires": "2026-12-26 11:59 PM",
+      "status": "active"
+    },
+    "9153-2048": {
+      "premium_1": "y",
+      "premium_2": "y",
+      "expires": "2027-01-26 11:59 PM",
+      "status": "active"
+    },
+    "6631-8402": {
+      "premium_1": "y",
+      "premium_2": "n",
+      "expires": "2027-12-07 11:59 PM",
+      "status": "active"
+    },
+    "7740-1926": {
+      "premium_1": "y",
+      "premium_2": "y",
+      "expires": "2030-12-07 11:59 PM",
+      "status": "active"
+    }
   }
 }
