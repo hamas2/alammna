@@ -1,5 +1,5 @@
 {
-  "source": "",
+  "source": "http://falcon-sa.xyz:80/get.php?username=3327001492&password=1349359142&type=m3u_plus",
   "live": true,
   "movies": true,
   "series": true,
