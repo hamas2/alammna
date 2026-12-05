@@ -3,8 +3,8 @@
   "update": {
     "enabled": true,
     "force_update": true,
-    "version": "3.5.4",
-    "versionCode": 40,
+    "version": "3.5.3",
+    "versionCode": 39,
     "title": "يتوفر تحديث جديد",
     "message": "يتضمن هذا التحديث تحسينات طفيفة في الأداء وسرعة الاستجابة.\n\nإصلاحات في تسجيل اشتراك مدفوع.\n\nنوصي بالتحديث للحصول على أفضل تجربة مشاهدة وأكثر استقرارا.",
     "download_url": "https://github.com/hamas2/alammna/releases/download/v3.5.4/Alammna%2B.apk",
