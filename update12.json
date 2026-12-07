@@ -1,0 +1,22 @@
+
+{
+  "update": {
+    "enabled": true,
+    "force_update": true,
+    "version": "1.0.0",
+    "versionCode": 1,
+    "title": "يتوفر تحديث جديد",
+    "message": "يتضمن هذا التحديث تحسينات طفيفة في الأداء وسرعة الاستجابة.\n\nإصلاحات في تسجيل اشتراك مدفوع.\n\nنوصي بالتحديث للحصول على أفضل تجربة مشاهدة وأكثر استقرارا.",
+    "download_url": "رابط تحديث",
+    "button_text": "حدث التطبيق الان",
+    "telegram": {
+      "enabled": true,
+      "title": "انضم لمجتمع alammna plus",
+      "message": "انضم إلى مجتمع عالمنا بلص على تيليجرام لتصلك آخر التحديثات والإعلانات والمميزات الجديدة.",
+      "button_text": "انضم الآن",
+      "url": "https://t.me/airx4"
+    },
+    "cancelable": false,
+    "show_later": false
+  }
+}
