@@ -1,0 +1,52 @@
+
+{
+  "ads_enabled": true,
+  "provider": "adsterra",
+
+  "smartlink": {
+    "enabled": true,
+    "url": "https://asiafilm.org/4/1745a82362b3869959169641777b7636",
+    "open_mode": "in_app"
+  },
+
+  "vip_ads": {
+    "enabled": false,
+    "lists": {
+      "1": {
+        "enabled": false,
+        "duration_hours": 24,
+        "ad_type": "rewarded"
+      },
+      "3": {
+        "enabled": false,
+        "duration_hours": 24,
+        "ad_type": "rewarded"
+      }
+    }
+  },
+
+  "banners": {
+    "enabled": true,
+    "theme_1": {
+      "enabled": true,
+      "home": true,
+      "live": true,
+      "movies": false,
+      "series": false
+    },
+    "theme_2": {
+      "enabled": true,
+      "home": true,
+      "live": true,
+      "movies": true,
+      "series": true
+    },
+    "theme_3": {
+      "enabled": true,
+      "home": true,
+      "live": false,
+      "movies": true,
+      "series": false
+    }
+  }
+}
