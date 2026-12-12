@@ -1,14 +1,44 @@
-
 {
-  "ads_config": {
+  "ads_enabled": true,
+  "provider": "adsterra",
+  "smartlink": {
     "enabled": true,
-    "ad_type": "web",
-    "ad_url": "https://asiafilm.org/4/1745a82362b3869959169641777b7636",
-    "open_external": false,
-    "show_on_start": true,
-    "show_on_home": true,
-    "show_on_exit": false,
-    "auto_refresh": true,
-    "refresh_interval": 3600
-  }
+    "url": "https://asiafilm.org/4/1745a82362b3869959169641777b7636",
+    "open_mode": "webview"
+  },
+  "vip_dialog": {
+    "enabled": true,
+    "countdown_seconds": 5,
+    "skip_enabled": true,
+    "lists": {
+      "1": true,
+      "3": true
+    }
+  },
+  "banners": {
+    "enabled": true,
+    "provider": "adsterra",
+    "adsterra_banner_key": "e2fb2de8d4dbaa581c5b69ab4a17c3e1",
+    "adsterra_banner_host": "czernik.org",
+    "adsterra_banner_script_url": "https://czernik.org/22/e2fb2de8d4dbaa581c5b69ab4a17c3e1",
+    "width": 320,
+    "height": 50,
+    "position": "bottom",
+    "enabled_on_tv": false,
+    "placements": {
+      "login": true,
+      "home": true,
+      "live": false,
+      "movies": true,
+      "series": true,
+      "details": true,
+      "settings": true
+    },
+    "themes": {
+      "theme_1": true,
+      "theme_2": true,
+      "theme_3": true
+    }
+  },
+  "refresh_interval_minutes": 30
 }
