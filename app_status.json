@@ -1,0 +1,10 @@
+{
+  "app_enabled": true,
+  "demo_playlist": {
+    "id": "demo",
+    "name": "عالمنا بلص Demo",
+    "file": "demo.json"
+  },
+  "notice_message": "",
+  "refresh_interval_minutes": 1
+}
