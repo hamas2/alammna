@@ -1,45 +1,80 @@
 {
   "playlists": [
     {
+      "id": "builtin_1",
+      "builtin": "drama",
+      "vip_list": 1,
+      "name": "باقة | عالمنا بلص 1",
+      "enabled": true
+    },
+    {
+      "id": "builtin_2",
+      "builtin": "yacine",
+      "vip_list": 2,
+      "name": "باقة | عالمنا بلص 2",
+      "enabled": true
+    },
+    {
+      "id": "builtin_3",
+      "builtin": "ostora",
+      "vip_list": 3,
+      "name": "باقة | عالمنا بلص 3",
+      "enabled": true
+    },
+    {
+      "id": "builtin_4",
+      "builtin": "gntv",
+      "vip_list": 4,
+      "name": "باقة | عالمنا بلص 4",
+      "enabled": true
+    },
+    {
+      "id": "builtin_5",
+      "builtin": "elahmad",
+      "vip_list": 0,
+      "name": "باقة | عالمنا بلص 5",
+      "enabled": true
+    },
+    {
       "id": "al1",
       "file": "al1.json",
-      "name": "عالمنا A1",
+      "name": "باقة | عالمنا بلص 6",
       "enabled": true
     },
     {
       "id": "al2",
       "file": "al2.json",
-      "name": "عالمنا A2",
+      "name": "باقة | عالمنا بلص 7",
       "enabled": true
     },
     {
       "id": "al3",
       "file": "al3.json",
-      "name": "عالمنا A3",
+      "name": "باقة | عالمنا بلص 8",
       "enabled": true
     },
     {
       "id": "al4",
       "file": "al4.json",
-      "name": "عالمنا A4",
+      "name": "باقة | عالمنا بلص 9",
       "enabled": true
     },
     {
       "id": "al5",
       "file": "al5.json",
-      "name": "عالمنا A5",
+      "name": "باقة | عالمنا بلص 10",
       "enabled": true
     },
     {
       "id": "al6",
       "file": "al6.json",
-      "name": "عالمنا A6",
+      "name": "باقة | عالمنا بلص 11",
       "enabled": true
     },
     {
       "id": "al7",
       "file": "alammna.json",
-      "name": "قنوات فقط / عالمنا بلص",
+      "name": "باقة | عالمنا بلص 12",
       "enabled": true
     }
   ]
