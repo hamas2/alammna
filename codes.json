@@ -1,0 +1,30 @@
+{
+  "require_activation_code": true,
+  "telegram_url": "https://t.me/airx4",
+  "expired_message": "كود التفعيل منتهي أو تم تغييره",
+  "get_code_text": "احصل على كود",
+  "codes": [
+    {
+      "code": "ALAMMNA2026",
+      "name": "الكود الشامل (جميع الباقات)",
+      "enabled": true,
+      "playlists": [
+        "*"
+      ],
+      "expires_at": ""
+    },
+    {
+      "code": "ALAMMNA-LIVE",
+      "name": "كود الباقات 1 إلى 5 فقط",
+      "enabled": true,
+      "playlists": [
+        "builtin_1",
+        "builtin_2",
+        "builtin_3",
+        "builtin_4",
+        "builtin_5"
+      ],
+      "expires_at": ""
+    }
+  ]
+}
