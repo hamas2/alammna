@@ -1,38 +1,46 @@
 {
   "ads_enabled": true,
-  "provider": "adsterra",
-  "smartlink": {
-    "enabled": true,
-    "url": "https://asiafilm.org/4/1745a82362b3869959169641777b7636",
-    "open_mode": "webview"
+  "provider": "startapp",
+  "startapp": {
+    "app_id": "211232178",
+    "test_mode": false,
+    "return_ads": false,
+    "splash_ads": false
   },
   "vip_dialog": {
     "enabled": true,
-    "countdown_seconds": 5,
+    "ad_format": "rewarded",
+    "fallback_interstitial": true,
+    "countdown_seconds": 10,
     "skip_enabled": true,
     "lists": {
       "1": true,
-      "3": true
+      "2": true,
+      "3": true,
+      "4": true
     }
+  },
+  "support_ad": {
+    "enabled": true,
+    "ad_format": "rewarded",
+    "fallback_interstitial": true,
+    "countdown_seconds": 10
   },
   "banners": {
     "enabled": true,
-    "provider": "adsterra",
-    "adsterra_banner_key": "e2fb2de8d4dbaa581c5b69ab4a17c3e1",
-    "adsterra_banner_host": "czernik.org",
-    "adsterra_banner_script_url": "https://czernik.org/22/e2fb2de8d4dbaa581c5b69ab4a17c3e1",
+    "provider": "startapp",
+    "position": "bottom",
     "width": 320,
     "height": 50,
-    "position": "bottom",
-    "enabled_on_tv": false,
+    "enabled_on_tv": true,
     "placements": {
       "login": true,
       "home": true,
-      "live": false,
-      "movies": true,
-      "series": true,
       "details": true,
-      "settings": true
+      "settings": true,
+      "movies": false,
+      "series": false,
+      "live": false
     },
     "themes": {
       "theme_1": true,
