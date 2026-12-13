@@ -3,7 +3,7 @@
   "provider": "startapp",
   "startapp": {
     "app_id": "211232178",
-    "test_mode": true,
+    "test_mode": false,
     "return_ads": false,
     "splash_ads": false
   },
