@@ -8,12 +8,6 @@
     "rewarded_id": "ca-app-pub-3275716632986477/5175209432",
     "test_mode": false
   },
-  "startapp": {
-    "app_id": "211232178",
-    "test_mode": false,
-    "return_ads": false,
-    "splash_ads": false
-  },
   "vip_dialog": {
     "enabled": true,
     "ad_format": "native",
@@ -29,7 +23,7 @@
   },
   "support_ad": {
     "enabled": true,
-    "ad_format": "rewarded",
+    "ad_format": "native",
     "fallback_interstitial": true,
     "countdown_seconds": 10
   },
