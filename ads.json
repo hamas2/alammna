@@ -6,7 +6,7 @@
     "banner_id": "ca-app-pub-3275716632986477/3698155431",
     "native_id": "ca-app-pub-3275716632986477/7561378824",
     "rewarded_id": "ca-app-pub-3275716632986477/5175209432",
-    "test_mode": true
+    "test_mode": false
   },
   "vip_dialog": {
     "enabled": true,
