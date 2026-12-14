@@ -26,7 +26,7 @@ def should_encrypt(path):
     if path.suffix.lower() == ".py":
         return False
 
-    if name == "requirements.txt":
+    if name in {"requirements.txt", "app-ads.txt"}:
         return False
 
     return True
