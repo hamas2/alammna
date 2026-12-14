@@ -171,11 +171,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(7, 8, 13, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(7, 8, 13, 0.78);
       border-bottom: 1px solid var(--border);
-      transition: background 0.3s var(--ease);
     }
 
     .nav-inner {
@@ -183,22 +182,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      height: 74px;
+      height: 68px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
-      box-shadow: 0 6px 22px var(--red-glow);
+      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.3);
       transition: transform 0.35s var(--ease);
     }
 
@@ -206,24 +205,24 @@
 
     .brand-text strong {
       display: block;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       line-height: 1.2;
     }
 
     .brand-text span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--blue);
-      letter-spacing: 0.9px;
+      letter-spacing: 1px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.94rem;
+      gap: 28px;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -261,7 +260,7 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.82rem;
@@ -275,34 +274,15 @@
       border-color: rgba(56, 189, 248, 0.45);
     }
 
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--red), #b91c1c);
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.32);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(229, 9, 20, 0.5);
-    }
-
     /* Hero */
     .hero {
-      padding: 58px 0 54px;
+      padding: 46px 0 44px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
-      gap: 44px;
+      gap: 42px;
       align-items: center;
     }
 
@@ -310,22 +290,22 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       color: var(--blue);
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .pill-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--blue);
-      box-shadow: 0 0 12px var(--blue);
+      box-shadow: 0 0 10px var(--blue);
       animation: pulseDot 2s ease-in-out infinite;
     }
 
@@ -335,10 +315,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.05rem, 4.1vw, 3.2rem);
+      font-size: clamp(2rem, 4vw, 3.05rem);
       font-weight: 700;
       line-height: 1.24;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       letter-spacing: -0.02em;
     }
 
@@ -357,40 +337,33 @@
 
     .hero-desc {
       color: var(--muted);
-      font-size: 1.03rem;
-      margin-bottom: 28px;
-      max-width: 540px;
+      font-size: 1.01rem;
+      margin-bottom: 24px;
+      max-width: 530px;
     }
 
     .cta-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      max-width: 470px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 26px;
     }
 
-    .btn-play,
-    .btn-tg {
+    /* Compact Official Google Play Badge (never stretched) */
+    .btn-play {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      height: 54px;
-      padding: 0 18px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
-    }
-
-    .btn-play {
-      background: linear-gradient(135deg, var(--red), #b91c1c);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      box-shadow: 0 10px 26px rgba(229, 9, 20, 0.34);
+      gap: 11px;
+      width: auto;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
 
     .btn-play::before {
@@ -400,7 +373,7 @@
       left: -100%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
       transform: skewX(-20deg);
       transition: left 0.65s var(--ease);
     }
@@ -409,7 +382,8 @@
 
     .btn-play:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(229, 9, 20, 0.48);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 14px 32px rgba(255, 255, 255, 0.08);
     }
 
     .btn-play-text {
@@ -418,29 +392,41 @@
 
     .btn-play-text small {
       display: block;
-      font-size: 0.68rem;
-      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.66rem;
+      color: #cbd5e1;
       line-height: 1.05;
     }
 
     .btn-play-text strong {
       display: block;
-      font-size: 0.96rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #fff;
       line-height: 1.2;
+      letter-spacing: -0.01em;
     }
 
+    /* Distinct Minimalist Telegram Pill */
     .btn-tg {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(38, 165, 228, 0.1);
+      border: 1px solid rgba(38, 165, 228, 0.35);
+      color: #7dd3fc;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
     }
 
     .btn-tg:hover {
       transform: translateY(-2px);
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(38, 165, 228, 0.2);
+      border-color: #38bdf8;
+      color: #fff;
     }
 
     .hero-stats {
@@ -797,10 +783,9 @@
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .hero { padding: 36px 0 32px; }
+      .hero { padding: 32px 0 28px; }
       .features-grid { grid-template-columns: 1fr; }
-      .cta-group { grid-template-columns: 1fr; max-width: 100%; }
-      .nav-cta { display: none; }
+      .cta-group { gap: 10px; }
       .marquee-track { gap: 44px; }
       .partner-wordmark svg { height: 24px; }
     }
@@ -829,6 +814,7 @@
       <nav class="nav-links">
         <a href="#about" data-i18n="navAbout">عن التطبيق</a>
         <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#company" data-i18n="navCompany">شركتنا</a>
         <a href="#partners" data-i18n="navPartners">شركاء النجاح</a>
       </nav>
 
@@ -837,10 +823,6 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langLabel">EN</span>
         </button>
-
-        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener" data-i18n="navCta">
-          تحميل التطبيق
-        </a>
       </div>
     </div>
   </header>
@@ -1176,8 +1158,8 @@
           brandName: 'عالمنا بلس',
           navAbout: 'عن التطبيق',
           navFeatures: 'المميزات',
+          navCompany: 'شركتنا',
           navPartners: 'شركاء النجاح',
-          navCta: 'تحميل التطبيق',
           heroBadge: 'متوفر رسمياً على متجر Google Play',
           heroTitle: 'تطبيق <span class="accent">عالمنا بلس</span><br />لتجربة مشاهدة متكاملة',
           heroDesc: 'مشغّل وسائط وقوائم ذكي يجمع بين السلاسة والأناقة، مصمم خصيصاً ليعمل بكفاءة عالية على هواتف أندرويد وشاشات Android TV مع دعم كامل للريموت والتحميل والمفضلة.',
@@ -1212,8 +1194,8 @@
           brandName: 'Alammna Plus',
           navAbout: 'About',
           navFeatures: 'Features',
+          navCompany: 'Our Company',
           navPartners: 'Partners',
-          navCta: 'Download App',
           heroBadge: 'Officially Available on Google Play',
           heroTitle: '<span class="accent">Alammna Plus</span><br />Smart Media Experience',
           heroDesc: 'A sleek, high-performance media and playlist player built for Android phones and Android TVs, featuring remote control navigation, offline downloads, and favorites.',
