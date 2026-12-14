@@ -1,9 +1,27 @@
 {
-  "source": "https://alammna.us.ci/demo/get.php?username=demo&password=demo&type=m3u_plus",
+  "expiry_date": "Demo",
   "live": true,
   "movies": true,
   "series": true,
-  "auto_detect": true,
-  "auto_update": true,
-  "expiry_date": "Demo"
+  "groups": [
+    {
+      "group_title": "قنوات تجريبية (Demo Live)",
+      "channels": [
+        {
+          "name": "Alammna Demo Live 1 (HD)",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "tvg_logo": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg",
+          "tvg_id": "alammna_demo_1",
+          "tvg_name": "Alammna Demo 1"
+        },
+        {
+          "name": "Alammna Demo Live 2 (HD)",
+          "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+          "tvg_logo": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
+          "tvg_id": "alammna_demo_2",
+          "tvg_name": "Alammna Demo 2"
+        }
+      ]
+    }
+  ]
 }
