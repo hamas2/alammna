@@ -656,6 +656,62 @@
       line-height: 1.65;
     }
 
+    /* Our Company (ARIX) Spotlight */
+    .company-section {
+      padding: 48px 0 18px;
+    }
+
+    .company-spotlight {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.1), rgba(14, 17, 26, 0.55) 68%);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      overflow: hidden;
+    }
+
+    .company-spotlight::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), transparent);
+    }
+
+    .company-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 14px;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .company-logo-link img {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(37, 99, 235, 0.42));
+      transition: filter 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .company-logo-link:hover img {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 34px rgba(56, 189, 248, 0.65));
+    }
+
+    .company-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 520px;
+    }
+
     /* Brandfetch-style Wordmark Infinite Logo Marquee */
     .partners-section {
       padding: 46px 0 64px;
@@ -908,6 +964,22 @@
       </div>
     </section>
 
+    <!-- Our Company (ARIX) -->
+    <section class="company-section" id="company">
+      <div class="container">
+        <div class="company-spotlight reveal">
+          <span class="section-tag" style="color: var(--blue);" data-i18n="compTag">المطوّر الرسمي</span>
+          <h2 style="font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 700;" data-i18n="compTitle">شركتنا</h2>
+          <a class="company-logo-link" href="https://t.me/airx4" target="_blank" rel="noopener" aria-label="ARIX">
+            <img src="/assets/arix-logo.png" alt="ARIX" />
+          </a>
+          <p class="company-desc" data-i18n="compDesc">
+            نبتكر حلولاً برمجية وتطبيقات وسائط عصرية تجمع بين الأداء الفائق والتصميم الأنيق على مختلف الأجهزة.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Brandfetch-style Infinite Wordmark Marquee -->
     <section class="partners-section" id="partners">
       <div class="container">
@@ -1127,6 +1199,9 @@
           f3d: 'تشغيل مستقر وسريع لمختلف صيغ الفيديو والبث المباشر بأعلى جودة ممكنة.',
           f4t: 'التحميل للمشاهدة لاحقاً',
           f4d: 'تنزيل الأفلام والحلقات في الخلفية والوصول إليها في أي وقت عبر قسم التحميلات.',
+          compTag: 'المطوّر الرسمي',
+          compTitle: 'شركتنا',
+          compDesc: 'نبتكر حلولاً برمجية وتطبيقات وسائط عصرية تجمع بين الأداء الفائق والتصميم الأنيق على مختلف الأجهزة.',
           partTag: 'منصات وتقنيات موثوقة',
           partTitle: 'شركاء النجاح',
           partSub: 'اضغط على أي شريك للتواصل والانضمام إلى قناتنا الرسمية على تليكرام.',
@@ -1160,6 +1235,9 @@
           f3d: 'Powered by Media3 for fast, rock-solid playback across all streams and video formats.',
           f4t: 'Offline Downloads',
           f4d: 'Download movies and episodes in the background and watch anytime from Downloads.',
+          compTag: 'Official Developer',
+          compTitle: 'Our Company',
+          compDesc: 'Crafting modern software and high-performance media applications built for speed and elegance across every screen.',
           partTag: 'Trusted Platforms & Tech',
           partTitle: 'Success Partners',
           partSub: 'Tap any partner badge to join our official Telegram channel.',
