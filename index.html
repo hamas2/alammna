@@ -37,7 +37,9 @@
   <!-- Modern Typography: IBM Plex Sans Arabic + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Structured Data for Google Search -->
   <script type="application/ld+json">
@@ -335,15 +337,8 @@
 
     .hero h1 .accent {
       background: linear-gradient(120deg, #ffffff 15%, var(--blue) 60%, #f87171 100%);
-      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerText 6s ease infinite alternate;
-    }
-
-    @keyframes shimmerText {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
     }
 
     .hero-desc {
@@ -815,7 +810,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="/assets/app-icon.jpg" alt="Alammna Plus" />
+        <img src="/assets/app-icon.jpg" alt="Alammna Plus" width="40" height="40" />
         <div class="brand-text">
           <strong data-i18n="brandName">عالمنا بلس</strong>
           <span>ALAMMNA PLUS</span>
@@ -900,8 +895,8 @@
           <div class="showcase-glow"></div>
           <div class="device-shell" id="deviceShell">
             <div class="screen-stage">
-              <img src="/assets/screen-playlists.jpg" alt="شاشة قوائم التشغيل في عالمنا بلس" class="screen-img active" id="screen0" />
-              <img src="/assets/screen-livetv.jpg" alt="شاشة البث المباشر في عالمنا بلس" class="screen-img" id="screen1" />
+              <img src="/assets/screen-playlists.webp" alt="شاشة قوائم التشغيل في عالمنا بلس" width="779" height="360" fetchpriority="high" decoding="async" class="screen-img active" id="screen0" />
+              <img src="/assets/screen-livetv.webp" alt="شاشة البث المباشر في عالمنا بلس" width="960" height="446" loading="lazy" decoding="async" class="screen-img" id="screen1" />
             </div>
           </div>
           <div class="screen-switcher">
@@ -964,7 +959,7 @@
           <span class="section-tag" style="color: var(--blue);" data-i18n="compTag">المطوّر الرسمي</span>
           <h2 style="font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 700;" data-i18n="compTitle">شركتنا</h2>
           <a class="company-logo-link" href="https://t.me/airx4" target="_blank" rel="noopener" aria-label="ARIX">
-            <img src="/assets/arix-logo.png" alt="ARIX" />
+            <img src="/assets/arix-logo.webp" alt="ARIX" width="360" height="184" loading="lazy" decoding="async" />
           </a>
           <p class="company-desc" data-i18n="compDesc">
             نبتكر حلولاً برمجية وتطبيقات وسائط عصرية تجمع بين الأداء الفائق والتصميم الأنيق على مختلف الأجهزة.
@@ -1043,7 +1038,7 @@
           </a>
 
           <!-- Set 2: Exact duplicate for seamless infinite loop -->
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 180 36" xmlns="http://www.w3.org/2000/svg">
               <path fill="#4285F4" d="M4.2 5.2L16.4 18 4.2 30.8c-.5-.4-.8-1-.8-1.7V6.9c0-.7.3-1.3.8-1.7z"/>
               <path fill="#FBBC05" d="M20.6 13.8L16.4 18l4.2 4.2 4.7-2.7c.9-.5.9-2.5 0-3l-4.7-2.7z"/>
@@ -1053,21 +1048,21 @@
             </svg>
           </a>
 
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 175 36" xmlns="http://www.w3.org/2000/svg">
               <path fill="#3DDC84" d="M21.2 14.5l2.2-3.8c.2-.3 0-.8-.3-1-.4-.2-.8 0-1 .3l-2.2 3.9a13.5 13.5 0 0 0-10.6 0L7.1 10c-.2-.3-.6-.5-1-.3-.3.2-.5.7-.3 1l2.2 3.8C5.2 16 3.3 18.8 2.8 22.3h23.6c-.5-3.5-2.4-6.3-5.2-7.8zM10.4 19.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm8.4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/>
               <text x="33" y="24" fill="#3DDC84" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">android<tspan fill="#F8FAFC" font-weight="500">tv</tspan></text>
             </svg>
           </a>
 
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 185 36" xmlns="http://www.w3.org/2000/svg">
               <path fill="#F38020" d="M27.4 20.6c.2-.8.1-1.6-.4-2.2-.4-.5-1.1-.8-1.9-.9l-14.3-.2c-.1 0-.2-.1-.3-.2-.1-.1-.1-.2 0-.3.1-.2.2-.3.4-.3l14.4-.2c1.7-.1 3.5-1.4 4.1-3.1l.8-2.2c0-.1.1-.2 0-.3C29.3 6.4 25.4 3.5 20.7 3.5c-4.3 0-8 2.8-9.3 6.7-.9-.6-2-.9-3.2-.7-2 .3-3.6 1.9-3.9 3.9-.1.5-.1 1 0 1.4-3.1.1-5.6 2.7-5.6 5.8 0 .3 0 .6.1.9 0 .2.2.3.4.3h27.6c.2 0 .4-.1.4-.3l.2-.9z"/>
               <text x="37" y="23" fill="#F8FAFC" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.8">CLOUDFLARE</text>
             </svg>
           </a>
 
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 155 36" xmlns="http://www.w3.org/2000/svg">
               <circle cx="16" cy="18" r="13" fill="#26A5E4"/>
               <path fill="#FFFFFF" d="M21.9 12.1l-2.1 10.1c-.2.7-.6.9-1.2.6l-3.3-2.4-1.6 1.5c-.2.2-.3.3-.7.3l.2-3.4 6.1-5.5c.3-.2-.1-.4-.4-.1l-7.6 4.8-3.3-1c-.7-.2-.7-.7.1-1l12.8-4.9c.6-.2 1.1.1 1 1z"/>
@@ -1075,7 +1070,7 @@
             </svg>
           </a>
 
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 165 36" xmlns="http://www.w3.org/2000/svg">
               <circle cx="16" cy="18" r="12.5" fill="#88171A"/>
               <path fill="none" stroke="#FFFFFF" stroke-width="2" d="M16 9.5l6 2.6v4.6c0 4.3-2.6 8-6 9.3-3.4-1.3-6-5-6-9.3v-4.6l6-2.6z"/>
@@ -1084,7 +1079,7 @@
             </svg>
           </a>
 
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 185 36" xmlns="http://www.w3.org/2000/svg">
               <path fill="#EA4335" d="M16.5 6.5c-5.8 0-10.5 4.7-10.5 10.5v5.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V17c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5v5.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V17c0-5.8-4.7-10.5-10.5-10.5z"/>
               <circle cx="16.5" cy="22.5" r="2.6" fill="#FBBC05"/>
@@ -1092,7 +1087,7 @@
             </svg>
           </a>
 
-          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+          <a class="partner-wordmark" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
             <svg viewBox="0 0 195 36" xmlns="http://www.w3.org/2000/svg">
               <circle cx="16" cy="18" r="12" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
               <polygon points="13,12.5 22.5,18 13,23.5" fill="#38BDF8"/>
