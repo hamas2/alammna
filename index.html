@@ -740,6 +740,75 @@
       line-height: 1.65;
     }
 
+    /* Alammna Blog Strip */
+    .blog-strip {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(18, 22, 34, 0.9), rgba(14, 17, 26, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 20px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .blog-strip:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .blog-strip-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .blog-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--blue);
+    }
+
+    .blog-strip-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .blog-strip-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .blog-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .blog-cta:hover {
+      background: var(--blue-dark, #0284c7);
+      transform: translateY(-2px);
+    }
+
     /* Our Company (ARIX) Spotlight */
     .company-section {
       padding: 48px 0 18px;
@@ -913,6 +982,7 @@
       <nav class="nav-links">
         <a href="#about" data-i18n="navAbout">عن التطبيق</a>
         <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="https://alamna.live" target="_blank" rel="noopener" data-i18n="navBlog">مدونة عالمنا</a>
         <a href="#company" data-i18n="navCompany">شركتنا</a>
         <a href="#partners" data-i18n="navPartners">شركاء النجاح</a>
       </nav>
@@ -1014,43 +1084,60 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag" data-i18n="featTag">مميزات التطبيق</span>
-          <h2 data-i18n="featTitle">مصمم للسرعة والسلاسة في كل شاشة</h2>
-          <p data-i18n="featSub">واجهة داكنة مريحة للعين مع تحكم ذكي وتجربة استخدام احترافية بدون تعقيد.</p>
+          <span class="section-tag" data-i18n="featTag">إمكانيات متقدمة</span>
+          <h2 data-i18n="featTitle">تجربة مشاهدة مصممة بإتقان على كل شاشة</h2>
+          <p data-i18n="featSub">أداء فائق الاستقرار، واجهة داكنة مريحة للعين، وتحكم ذكي يمنحك وصولاً فورياً لمحتواك المفضل.</p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card reveal">
             <div class="feature-icon">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
             </div>
-            <h3 data-i18n="f1t">الهواتف وشاشات TV</h3>
-            <p data-i18n="f1d">متوافق بالكامل مع هواتف أندرويد وأجهزة Android TV مع دعم احترافي للريموت كنترول.</p>
+            <h3 data-i18n="f1t">الهواتف وشاشات Android TV</h3>
+            <p data-i18n="f1d">تصميم متجاوب يدعم اللمس وأجهزة التلفاز الذكية مع تحكم سلس وكامل عبر الريموت كنترول.</p>
           </article>
 
           <article class="feature-card reveal">
             <div class="feature-icon blue">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
-            <h3 data-i18n="f2t">إدارة القوائم بمرونة</h3>
-            <p data-i18n="f2d">إضافة القوائم، ترتيبها، إعادة تسميتها، وحفظ المفضلة وسجل المشاهدة بضغطة واحدة.</p>
+            <h3 data-i18n="f2t">إدارة ذكية للقوائم والباقات</h3>
+            <p data-i18n="f2d">رتّب قوائمك وأعد تسميتها بحرية مع حفظ المفضلة ومتابعة سجل المشاهدة من حيث توقفت.</p>
           </article>
 
           <article class="feature-card reveal">
             <div class="feature-icon">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             </div>
-            <h3 data-i18n="f3t">محرك تشغيل متطور</h3>
-            <p data-i18n="f3d">تشغيل مستقر وسريع لمختلف صيغ الفيديو والبث المباشر بأعلى جودة ممكنة.</p>
+            <h3 data-i18n="f3t">محرك تشغيل فائق الدقة</h3>
+            <p data-i18n="f3d">مدعوم بتقنيات Media3 لبث مستقر وتشغيل سريع لمختلف الصيغ بأعلى جودة ممكنة.</p>
           </article>
 
           <article class="feature-card reveal">
             <div class="feature-icon blue">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </div>
-            <h3 data-i18n="f4t">التحميل للمشاهدة لاحقاً</h3>
-            <p data-i18n="f4d">تنزيل الأفلام والحلقات في الخلفية والوصول إليها في أي وقت عبر قسم التحميلات.</p>
+            <h3 data-i18n="f4t">التحميل والمشاهدة أوفلاين</h3>
+            <p data-i18n="f4d">حمّل الأفلام والحلقات في الخلفية وشاهدها في أي وقت عبر قسم التحميلات بدون إنترنت.</p>
           </article>
+        </div>
+
+        <!-- Alammna Blog -->
+        <div class="blog-strip reveal">
+          <div class="blog-strip-info">
+            <div class="blog-badge" aria-hidden="true">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="blogTitle">مدونة عالمنا</h3>
+              <p data-i18n="blogDesc">شروحات التطبيق، أخبار التحديثات، وأدلة التشغيل الرسمية على موقع المدونة.</p>
+            </div>
+          </div>
+          <a class="blog-cta" href="https://alamna.live" target="_blank" rel="noopener">
+            <span data-i18n="blogBtn">زيارة المدونة</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -1207,6 +1294,7 @@
       <div data-i18n="footerCopy">© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة</div>
       <div class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://alamna.live" target="_blank" rel="noopener" data-i18n="navBlog">مدونة عالمنا</a>
         <a href="https://t.me/airx4" target="_blank" rel="noopener" data-i18n="footerTg">تيليكرام</a>
       </div>
     </div>
@@ -1313,6 +1401,7 @@
           brandName: 'عالمنا بلس',
           navAbout: 'عن التطبيق',
           navFeatures: 'المميزات',
+          navBlog: 'مدونة عالمنا',
           navCompany: 'شركتنا',
           navPartners: 'شركاء النجاح',
           heroBadge: 'متوفر رسمياً على متجر Google Play',
@@ -1325,17 +1414,20 @@
           stat3: 'أحدث إصدار رسمي',
           tabPlaylists: 'قوائم التشغيل',
           tabLive: 'واجهة البث المباشر',
-          featTag: 'مميزات التطبيق',
-          featTitle: 'مصمم للسرعة والسلاسة في كل شاشة',
-          featSub: 'واجهة داكنة مريحة للعين مع تحكم ذكي وتجربة استخدام احترافية بدون تعقيد.',
-          f1t: 'الهواتف وشاشات TV',
-          f1d: 'متوافق بالكامل مع هواتف أندرويد وأجهزة Android TV مع دعم احترافي للريموت كنترول.',
-          f2t: 'إدارة القوائم بمرونة',
-          f2d: 'إضافة القوائم، ترتيبها، إعادة تسميتها، وحفظ المفضلة وسجل المشاهدة بضغطة واحدة.',
-          f3t: 'محرك تشغيل متطور',
-          f3d: 'تشغيل مستقر وسريع لمختلف صيغ الفيديو والبث المباشر بأعلى جودة ممكنة.',
-          f4t: 'التحميل للمشاهدة لاحقاً',
-          f4d: 'تنزيل الأفلام والحلقات في الخلفية والوصول إليها في أي وقت عبر قسم التحميلات.',
+          featTag: 'إمكانيات متقدمة',
+          featTitle: 'تجربة مشاهدة مصممة بإتقان على كل شاشة',
+          featSub: 'أداء فائق الاستقرار، واجهة داكنة مريحة للعين، وتحكم ذكي يمنحك وصولاً فورياً لمحتواك المفضل.',
+          f1t: 'الهواتف وشاشات Android TV',
+          f1d: 'تصميم متجاوب يدعم اللمس وأجهزة التلفاز الذكية مع تحكم سلس وكامل عبر الريموت كنترول.',
+          f2t: 'إدارة ذكية للقوائم والباقات',
+          f2d: 'رتّب قوائمك وأعد تسميتها بحرية مع حفظ المفضلة ومتابعة سجل المشاهدة من حيث توقفت.',
+          f3t: 'محرك تشغيل فائق الدقة',
+          f3d: 'مدعوم بتقنيات Media3 لبث مستقر وتشغيل سريع لمختلف الصيغ بأعلى جودة ممكنة.',
+          f4t: 'التحميل والمشاهدة أوفلاين',
+          f4d: 'حمّل الأفلام والحلقات في الخلفية وشاهدها في أي وقت عبر قسم التحميلات بدون إنترنت.',
+          blogTitle: 'مدونة عالمنا',
+          blogDesc: 'شروحات التطبيق، أخبار التحديثات، وأدلة التشغيل الرسمية على موقع المدونة.',
+          blogBtn: 'زيارة المدونة',
           compTag: 'المطوّر الرسمي',
           compTitle: 'شركتنا',
           compDesc: 'نبتكر حلولاً برمجية وتطبيقات وسائط عصرية تجمع بين الأداء الفائق والتصميم الأنيق على مختلف الأجهزة.',
@@ -1349,6 +1441,7 @@
           brandName: 'Alammna Plus',
           navAbout: 'About',
           navFeatures: 'Features',
+          navBlog: 'Alammna Blog',
           navCompany: 'Our Company',
           navPartners: 'Partners',
           heroBadge: 'Officially Available on Google Play',
@@ -1361,17 +1454,20 @@
           stat3: 'Latest Official Release',
           tabPlaylists: 'Playlists Screen',
           tabLive: 'Live TV Player',
-          featTag: 'App Features',
-          featTitle: 'Engineered for Speed on Every Screen',
-          featSub: 'Eye-friendly dark interface with smart controls and a seamless experience.',
+          featTag: 'Core Capabilities',
+          featTitle: 'Crafted for Speed & Clarity on Every Screen',
+          featSub: 'Rock-solid playback, an eye-friendly dark interface, and smart controls with zero clutter.',
           f1t: 'Phones & Android TV',
-          f1d: 'Fully optimized for Android smartphones and Smart TVs with complete D-pad remote support.',
-          f2t: 'Flexible Playlists',
-          f2d: 'Add, reorder, and rename playlists while syncing favorites and watch history effortlessly.',
-          f3t: 'Next-Gen Media Engine',
-          f3d: 'Powered by Media3 for fast, rock-solid playback across all streams and video formats.',
+          f1d: 'Responsive layout built for smartphones and Smart TVs with complete D-pad remote control.',
+          f2t: 'Smart Playlist Control',
+          f2d: 'Reorder and rename playlists freely while keeping favorites and watch history in sync.',
+          f3t: 'Next-Gen Media3 Engine',
+          f3d: 'Fast, ultra-stable streaming and playback across all video formats in crisp HD/4K.',
           f4t: 'Offline Downloads',
           f4d: 'Download movies and episodes in the background and watch anytime from Downloads.',
+          blogTitle: 'Alammna Blog',
+          blogDesc: 'App tutorials, release updates, and official setup guides on our blog.',
+          blogBtn: 'Visit Blog',
           compTag: 'Official Developer',
           compTitle: 'Our Company',
           compDesc: 'Crafting modern software and high-performance media applications built for speed and elegance across every screen.',
