@@ -454,55 +454,37 @@
       color: var(--muted);
     }
 
-    /* Interactive Real-App Showcase */
+    /* Frameless Interactive Slider Showcase */
     .showcase {
       position: relative;
-      perspective: 1200px;
     }
 
     .showcase-glow {
       position: absolute;
-      inset: -18px;
-      background: radial-gradient(circle at center, rgba(229, 9, 20, 0.28), rgba(56, 189, 248, 0.18), transparent 72%);
-      filter: blur(32px);
+      inset: -14px;
+      background: radial-gradient(circle at center, rgba(229, 9, 20, 0.25), rgba(56, 189, 248, 0.16), transparent 72%);
+      filter: blur(28px);
       z-index: 0;
-      animation: pulseGlow 5s ease-in-out infinite alternate;
+      pointer-events: none;
     }
 
-    @keyframes pulseGlow {
-      0% { opacity: 0.7; transform: scale(0.98); }
-      100% { opacity: 1; transform: scale(1.04); }
-    }
-
-    .device-shell {
+    .slider-card {
       position: relative;
       z-index: 1;
-      background: linear-gradient(155deg, #1b2131, #0b0e15);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
-      transform-style: preserve-3d;
-      transition: transform 0.45s var(--ease);
-      animation: floatDevice 6s ease-in-out infinite;
-    }
-
-    .showcase:hover .device-shell {
-      animation-play-state: paused;
-    }
-
-    @keyframes floatDevice {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
-    }
-
-    .screen-stage {
-      position: relative;
       width: 100%;
-      aspect-ratio: 779 / 360;
-      border-radius: 14px;
+      aspect-ratio: 960 / 438;
+      border-radius: 18px;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: #050608;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .slider-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.42);
     }
 
     .screen-img {
@@ -512,8 +494,8 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transform: scale(1.02);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
     }
 
     .screen-img.active {
@@ -521,30 +503,140 @@
       transform: scale(1);
     }
 
-    .screen-switcher {
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 8, 13, 0.65);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: background 0.2s var(--ease), opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .slider-arrow:hover {
+      background: rgba(229, 9, 20, 0.85);
+      opacity: 1;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slider-arrow.prev { left: 10px; }
+    .slider-arrow.next { right: 10px; }
+
+    .slider-expand {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(7, 8, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s var(--ease);
+    }
+
+    .slider-expand:hover {
+      background: rgba(56, 189, 248, 0.85);
+    }
+
+    .slider-dots {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
-    .switch-tab {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 14px;
+    .slider-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.25);
       cursor: pointer;
-      transition: all 0.25s var(--ease);
+      transition: width 0.3s var(--ease), background 0.3s var(--ease);
     }
 
-    .switch-tab.active {
-      background: rgba(229, 9, 20, 0.16);
-      border-color: rgba(229, 9, 20, 0.55);
+    .slider-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--red), var(--blue));
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(4, 5, 9, 0.94);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: min(1100px, 95vw);
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+      transform: scale(0.95);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .lightbox.open img {
+      transform: scale(1);
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(18, 22, 34, 0.85);
       color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s var(--ease);
+    }
+
+    .lb-close:hover {
+      background: var(--red);
     }
 
     /* Reveal Animation */
@@ -891,18 +983,28 @@
           </div>
         </div>
 
-        <!-- Real App Screenshots Showcase -->
-        <div class="showcase reveal visible" id="showcase">
+        <!-- Frameless Interactive App Slider -->
+        <div class="showcase" id="showcase">
           <div class="showcase-glow"></div>
-          <div class="device-shell" id="deviceShell">
-            <div class="screen-stage">
-              <img src="/assets/screen-playlists.webp" alt="شاشة قوائم التشغيل في عالمنا بلس" width="779" height="360" fetchpriority="high" decoding="async" class="screen-img active" id="screen0" />
-              <img src="/assets/screen-livetv.webp" alt="شاشة البث المباشر في عالمنا بلس" width="960" height="446" loading="lazy" decoding="async" class="screen-img" id="screen1" />
-            </div>
+          <div class="slider-card" id="sliderCard">
+            <img src="/assets/screen-home.webp" alt="الواجهة الرئيسية في عالمنا بلس" width="960" height="438" fetchpriority="high" decoding="async" class="screen-img active" id="screen0" />
+            <img src="/assets/screen-livetv.webp" alt="شاشة البث المباشر في عالمنا بلس" width="960" height="441" loading="lazy" decoding="async" class="screen-img" id="screen1" />
+
+            <button type="button" class="slider-arrow prev" id="slidePrev" aria-label="الصورة السابقة">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="slider-arrow next" id="slideNext" aria-label="الصورة التالية">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <button type="button" class="slider-expand" id="slideExpand" aria-label="عرض الصورة بملء الشاشة">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
           </div>
-          <div class="screen-switcher">
-            <button type="button" class="switch-tab active" data-slide="0" data-i18n="tabPlaylists">قوائم التشغيل</button>
-            <button type="button" class="switch-tab" data-slide="1" data-i18n="tabLive">واجهة البث المباشر</button>
+
+          <div class="slider-dots">
+            <button type="button" class="slider-dot active" data-slide="0" aria-label="الشاشة الرئيسية"></button>
+            <button type="button" class="slider-dot" data-slide="1" aria-label="شاشة البث المباشر"></button>
           </div>
         </div>
       </div>
@@ -1110,6 +1212,12 @@
     </div>
   </footer>
 
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
+    <img id="lbImg" src="" alt="" />
+  </div>
+
   <script>
     (function () {
       // 1. Scroll Reveal Animations
@@ -1125,39 +1233,79 @@
       }, { threshold: 0.12 });
       reveals.forEach(el => observer.observe(el));
 
-      // 2. Real App Screenshot Switcher + Auto-Play
+      // 2. Frameless Slider + Touch Swipe + Fullscreen Lightbox
       const imgs = [document.getElementById('screen0'), document.getElementById('screen1')];
-      const tabs = document.querySelectorAll('.switch-tab');
+      const dots = document.querySelectorAll('.slider-dot');
+      const sliderCard = document.getElementById('sliderCard');
+      const slidePrev = document.getElementById('slidePrev');
+      const slideNext = document.getElementById('slideNext');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbClose = document.getElementById('lbClose');
       let currentSlide = 0;
 
       function showSlide(index) {
-        currentSlide = index;
-        imgs.forEach((img, i) => img.classList.toggle('active', i === index));
-        tabs.forEach((tab, i) => tab.classList.toggle('active', i === index));
+        currentSlide = (index + imgs.length) % imgs.length;
+        imgs.forEach((img, i) => img.classList.toggle('active', i === currentSlide));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
       }
 
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => showSlide(Number(tab.dataset.slide)));
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.slide)));
+      });
+
+      slidePrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showSlide(currentSlide - 1);
+      });
+
+      slideNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showSlide(currentSlide + 1);
+      });
+
+      let touchStartX = 0;
+      sliderCard.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      sliderCard.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          showSlide(diff > 0 ? currentSlide - 1 : currentSlide + 1);
+        }
+      }, { passive: true });
+
+      function openLightbox() {
+        const activeImg = imgs[currentSlide];
+        lbImg.src = activeImg.src;
+        lbImg.alt = activeImg.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      sliderCard.addEventListener('click', openLightbox);
+      document.getElementById('slideExpand').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox();
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
       });
 
       setInterval(() => {
-        showSlide((currentSlide + 1) % imgs.length);
+        if (!lightbox.classList.contains('open')) showSlide(currentSlide + 1);
       }, 4500);
-
-      // 3. Subtle 3D Tilt on Desktop Hover
-      const showcase = document.getElementById('showcase');
-      const shell = document.getElementById('deviceShell');
-      if (showcase && shell && window.matchMedia('(pointer: fine)').matches) {
-        showcase.addEventListener('mousemove', (e) => {
-          const rect = showcase.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          shell.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
-        });
-        showcase.addEventListener('mouseleave', () => {
-          shell.style.transform = 'rotateY(0deg) rotateX(0deg)';
-        });
-      }
 
       // 4. Bilingual AR / EN Switcher
       const i18n = {
