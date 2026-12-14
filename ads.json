@@ -1,6 +1,13 @@
 {
   "ads_enabled": true,
-  "provider": "startapp",
+  "provider": "admob",
+  "admob": {
+    "app_id": "ca-app-pub-3275716632986477~3315332858",
+    "banner_id": "ca-app-pub-3275716632986477/3698155431",
+    "native_id": "ca-app-pub-3275716632986477/7561378824",
+    "rewarded_id": "ca-app-pub-3275716632986477/5175209432",
+    "test_mode": false
+  },
   "startapp": {
     "app_id": "211232178",
     "test_mode": false,
@@ -9,7 +16,7 @@
   },
   "vip_dialog": {
     "enabled": true,
-    "ad_format": "rewarded",
+    "ad_format": "native",
     "fallback_interstitial": true,
     "countdown_seconds": 10,
     "skip_enabled": true,
@@ -28,7 +35,7 @@
   },
   "banners": {
     "enabled": true,
-    "provider": "startapp",
+    "provider": "admob",
     "position": "bottom",
     "width": 320,
     "height": 50,
