@@ -23,10 +23,13 @@ SKIP_DIRS = {
 def should_encrypt(path):
     name = path.name.lower()
 
-    if path.suffix.lower() == ".py":
+    if path.suffix.lower() in {
+        ".py", ".html", ".css", ".js",
+        ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico"
+    }:
         return False
 
-    if name in {"requirements.txt", "app-ads.txt"}:
+    if name in {"requirements.txt", "app-ads.txt", "robots.txt", "sitemap.xml"}:
         return False
 
     return True
