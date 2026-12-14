@@ -3,53 +3,157 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="theme-color" content="#07080d" />
+  <meta name="robots" content="index, follow" />
+
   <title>عالمنا بلس | Alammna Plus — المشغّل الذكي للوسائط والقنوات</title>
-  <meta name="description" content="تطبيق عالمنا بلس (Alammna Plus) مشغل وسائط وقوائم احترافي لهواتف أندرويد وشاشات Android TV، بواجهة عصرية، جودة عرض فائقة، ودعم التحميل والمفضلة." />
-  <meta name="keywords" content="عالمنا بلس, Alammna Plus, Alammna+, مشغل وسائط, Android TV, Google Play" />
+  <meta name="description" content="تطبيق عالمنا بلس (Alammna Plus) مشغّل وسائط وقوائم احترافي لهواتف أندرويد وشاشات Android TV، بواجهة عصرية، بث مستقر، ودعم التحميل والمفضلة." />
+  <meta name="keywords" content="عالمنا بلس, Alammna Plus, Alammna+, مشغل وسائط, Android TV, Google Play, مشغل قنوات" />
+  <meta name="author" content="Alammna Plus" />
+  <link rel="canonical" href="https://alammna.us.ci/" />
+
+  <!-- Open Graph / Facebook / Telegram -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="عالمنا بلس | Alammna Plus" />
-  <meta property="og:description" content="تجربة مشاهدة سينمائية متكاملة على هواتف أندرويد وشاشات Android TV. متوفر الآن على Google Play." />
+  <meta property="og:site_name" content="عالمنا بلس | Alammna Plus" />
+  <meta property="og:title" content="عالمنا بلس | Alammna Plus — تجربة مشاهدة متكاملة" />
+  <meta property="og:description" content="مشغّل وسائط وقوائم احترافي لهواتف أندرويد وشاشات Android TV. متوفر الآن رسمياً على Google Play." />
   <meta property="og:url" content="https://alammna.us.ci/" />
-  <meta property="og:image" content="https://alammna.us.ci/assets/app-icon.jpg" />
+  <meta property="og:image" content="https://alammna.us.ci/assets/screen-playlists.jpg" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="عالمنا بلس | Alammna Plus" />
+  <meta name="twitter:description" content="مشغّل وسائط وقوائم احترافي لهواتف أندرويد وشاشات Android TV." />
+  <meta name="twitter:image" content="https://alammna.us.ci/assets/screen-playlists.jpg" />
+
   <link rel="icon" type="image/jpeg" href="/assets/app-icon.jpg" />
+  <link rel="apple-touch-icon" href="/assets/app-icon.jpg" />
+
+  <!-- Modern Typography: IBM Plex Sans Arabic + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Alammna Plus",
+    "alternateName": "عالمنا بلس",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://alammna.us.ci/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.alamna.plus",
+    "image": "https://alammna.us.ci/assets/app-icon.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #080a0f;
-      --bg-soft: #0f131c;
-      --card: #131824;
-      --card-hover: #181f2e;
+      --bg: #07080d;
+      --surface: #0e111a;
+      --card: rgba(18, 22, 34, 0.72);
       --border: rgba(255, 255, 255, 0.08);
-      --border-blue: rgba(56, 189, 248, 0.25);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --red: #e50914;
-      --red-dark: #b91c1c;
+      --red-glow: rgba(229, 9, 20, 0.45);
       --blue: #38bdf8;
-      --blue-dark: #0284c7;
+      --blue-glow: rgba(56, 189, 248, 0.3);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --radius: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(229, 9, 20, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.13), transparent 38%);
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
     }
 
     a { color: inherit; text-decoration: none; }
 
+    /* Animated Ambient Silk Waves Background */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.55), transparent 70%);
+      top: -140px;
+      right: -120px;
+    }
+
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      top: 25%;
+      left: -140px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(185, 28, 28, 0.3), transparent 70%);
+      bottom: -140px;
+      right: 25%;
+      animation-delay: -11s;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at 50% 35%, #000 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 25%, transparent 80%);
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(36px, 28px) scale(1.08); }
+      100% { transform: translate(-24px, 48px) scale(0.96); }
+    }
+
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -58,18 +162,19 @@
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(8, 10, 15, 0.78);
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 8, 13, 0.72);
       border-bottom: 1px solid var(--border);
+      transition: background 0.3s var(--ease);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       height: 74px;
     }
 
@@ -84,63 +189,111 @@
       height: 44px;
       border-radius: 12px;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.25);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 22px var(--red-glow);
+      transition: transform 0.35s var(--ease);
     }
+
+    .brand:hover img { transform: rotate(-4deg) scale(1.06); }
 
     .brand-text strong {
       display: block;
-      font-size: 1.1rem;
-      font-weight: 800;
+      font-size: 1.08rem;
+      font-weight: 700;
       line-height: 1.2;
     }
 
     .brand-text span {
       display: block;
-      font-size: 0.75rem;
-      color: var(--blue);
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      color: var(--blue);
+      letter-spacing: 0.9px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      color: var(--muted);
-      font-size: 0.95rem;
+      gap: 26px;
+      font-size: 0.94rem;
       font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.25s var(--ease);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--red), var(--blue));
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
     }
 
     .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
 
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      background: linear-gradient(135deg, var(--red), #b91c1c);
       color: #fff;
       padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.3);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.32);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
 
     .nav-cta:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(229, 9, 20, 0.42);
+      box-shadow: 0 12px 30px rgba(229, 9, 20, 0.5);
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 56px;
+      padding: 58px 0 54px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 0.95fr 1.05fr;
       gap: 44px;
       align-items: center;
     }
@@ -148,14 +301,14 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid var(--border-blue);
+      gap: 9px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--blue);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 600;
       margin-bottom: 18px;
     }
 
@@ -164,27 +317,41 @@
       height: 8px;
       border-radius: 50%;
       background: var(--blue);
-      box-shadow: 0 0 10px var(--blue);
+      box-shadow: 0 0 12px var(--blue);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      font-weight: 900;
-      line-height: 1.25;
+      font-size: clamp(2.05rem, 4.1vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.24;
       margin-bottom: 16px;
+      letter-spacing: -0.02em;
     }
 
     .hero h1 .accent {
-      background: linear-gradient(135deg, #fff 20%, var(--blue) 95%);
+      background: linear-gradient(120deg, #ffffff 15%, var(--blue) 60%, #f87171 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s ease infinite alternate;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
     }
 
     .hero-desc {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       margin-bottom: 28px;
-      max-width: 560px;
+      max-width: 540px;
     }
 
     .cta-group {
@@ -196,21 +363,37 @@
     }
 
     .btn-play {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: #0d111a;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 12px 22px;
-      border-radius: 14px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(145deg, #131826, #0a0d14);
+      border: 1px solid var(--border-strong);
+      padding: 12px 24px;
+      border-radius: 15px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
 
+    .btn-play::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s var(--ease);
+    }
+
+    .btn-play:hover::before { left: 140%; }
+
     .btn-play:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--blue);
-      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.18);
+      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.22);
     }
 
     .btn-play-text small {
@@ -223,7 +406,7 @@
     .btn-play-text strong {
       display: block;
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 700;
       color: #fff;
       line-height: 1.25;
     }
@@ -232,119 +415,168 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 14px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: all 0.3s var(--ease);
     }
 
     .btn-tg:hover {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: var(--border-blue);
+      transform: translateY(-3px);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
-      padding-top: 18px;
+      gap: 28px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
     }
 
     .stat strong {
       display: block;
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
     .stat span {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
-    /* Device Preview */
-    .preview-wrap {
+    /* Interactive Real-App Showcase */
+    .showcase {
       position: relative;
+      perspective: 1200px;
     }
 
-    .preview-glow {
+    .showcase-glow {
       position: absolute;
-      inset: -16px;
-      background: radial-gradient(circle at center, rgba(229, 9, 20, 0.22), rgba(56, 189, 248, 0.16), transparent 70%);
-      filter: blur(28px);
+      inset: -18px;
+      background: radial-gradient(circle at center, rgba(229, 9, 20, 0.28), rgba(56, 189, 248, 0.18), transparent 72%);
+      filter: blur(32px);
       z-index: 0;
+      animation: pulseGlow 5s ease-in-out infinite alternate;
     }
 
-    .preview-frame {
+    @keyframes pulseGlow {
+      0% { opacity: 0.7; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .device-shell {
       position: relative;
       z-index: 1;
-      background: linear-gradient(145deg, #1b2232, #0d1017);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(155deg, #1b2131, #0b0e15);
+      border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 12px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      transform-style: preserve-3d;
+      transition: transform 0.45s var(--ease);
+      animation: floatDevice 6s ease-in-out infinite;
     }
 
-    .preview-frame img {
+    .showcase:hover .device-shell {
+      animation-play-state: paused;
+    }
+
+    @keyframes floatDevice {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .screen-stage {
+      position: relative;
       width: 100%;
-      display: block;
+      aspect-ratio: 16 / 9;
       border-radius: 14px;
-      object-fit: cover;
+      overflow: hidden;
+      background: #050608;
     }
 
-    .preview-badge {
+    .screen-img {
       position: absolute;
-      bottom: -14px;
-      left: 20px;
-      z-index: 2;
-      background: rgba(15, 19, 28, 0.94);
-      border: 1px solid var(--border-blue);
-      backdrop-filter: blur(10px);
-      padding: 8px 14px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
 
-    .preview-badge .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+    .screen-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .screen-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .switch-tab {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .switch-tab.active {
+      background: rgba(229, 9, 20, 0.16);
+      border-color: rgba(229, 9, 20, 0.55);
+      color: #fff;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Sections */
     .section {
-      padding: 52px 0;
+      padding: 58px 0;
     }
 
     .section-head {
       text-align: center;
       max-width: 640px;
-      margin: 0 auto 36px;
+      margin: 0 auto 38px;
     }
 
     .section-tag {
       display: inline-block;
       color: var(--red);
-      font-size: 0.85rem;
-      font-weight: 800;
+      font-size: 0.84rem;
+      font-weight: 700;
       margin-bottom: 6px;
+      letter-spacing: 0.5px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.5rem, 3vw, 2.15rem);
-      font-weight: 900;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
@@ -362,40 +594,46 @@
 
     .feature-card {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      border-radius: 20px;
+      padding: 26px 22px;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
 
     .feature-card:hover {
-      transform: translateY(-4px);
-      background: var(--card-hover);
-      border-color: var(--border-blue);
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     }
 
     .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       background: rgba(229, 9, 20, 0.12);
-      border: 1px solid rgba(229, 9, 20, 0.25);
+      border: 1px solid rgba(229, 9, 20, 0.28);
       color: var(--red);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1) rotate(-4deg);
     }
 
     .feature-icon.blue {
       background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.25);
+      border-color: rgba(56, 189, 248, 0.28);
       color: var(--blue);
     }
 
     .feature-card h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.04rem;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
@@ -405,62 +643,87 @@
       line-height: 1.65;
     }
 
-    /* Partners */
-    .partners-box {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 28px;
+    /* Single-Row Moving Success Partners Marquee */
+    .partners-section {
+      padding: 50px 0 68px;
     }
 
-    .partners-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
+    .marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 14px 0;
+      direction: ltr;
+      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
     }
 
-    .partner-card {
-      background: var(--card);
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .partner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(18, 22, 34, 0.85);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 12px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      padding: 14px 24px;
+      min-width: 210px;
+      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+      cursor: pointer;
     }
 
-    .partner-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.2);
+    .partner-pill svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      filter: grayscale(35%);
+      transition: filter 0.3s var(--ease), transform 0.3s var(--ease);
     }
 
-    .partner-logo {
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .partner-pill span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      transition: color 0.3s var(--ease);
     }
 
-    .partner-name {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text);
+    .partner-pill:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: rgba(24, 31, 48, 0.95);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
-    .partner-role {
-      font-size: 0.75rem;
-      color: var(--muted);
+    .partner-pill:hover svg {
+      filter: grayscale(0%);
+      transform: scale(1.1);
+    }
+
+    .partner-pill:hover span {
+      color: #ffffff;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
-      margin-top: 24px;
       color: var(--muted);
       font-size: 0.88rem;
     }
@@ -475,83 +738,94 @@
 
     .footer-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
     }
 
     .footer-links a:hover { color: var(--blue); }
 
-    /* Responsive */
     @media (max-width: 992px) {
       .hero-grid { grid-template-columns: 1fr; gap: 36px; }
       .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .partners-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .nav-links { display: none; }
-      .hero { padding: 38px 0 36px; }
+      .hero { padding: 36px 0 32px; }
       .features-grid { grid-template-columns: 1fr; }
-      .partners-grid { grid-template-columns: repeat(2, 1fr); }
       .cta-group { flex-direction: column; align-items: stretch; }
       .btn-play, .btn-tg { justify-content: center; }
+      .nav-cta { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
   <!-- Header -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="/assets/app-icon.jpg" alt="شعار عالمنا بلس" />
+        <img src="/assets/app-icon.jpg" alt="Alammna Plus" />
         <div class="brand-text">
-          <strong>عالمنا بلس</strong>
+          <strong data-i18n="brandName">عالمنا بلس</strong>
           <span>ALAMMNA PLUS</span>
         </div>
       </a>
 
       <nav class="nav-links">
-        <a href="#about">عن التطبيق</a>
-        <a href="#features">المميزات</a>
-        <a href="#partners">شركاء النجاح</a>
+        <a href="#about" data-i18n="navAbout">عن التطبيق</a>
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#partners" data-i18n="navPartners">شركاء النجاح</a>
       </nav>
 
-      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">
-        تحميل من المتجر
-      </a>
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Change language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">EN</span>
+        </button>
+
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener" data-i18n="navCta">
+          تحميل التطبيق
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <main id="top">
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="reveal visible">
           <div class="pill">
             <span class="pill-dot"></span>
-            متوفر رسمياً على متجر Google Play
+            <span data-i18n="heroBadge">متوفر رسمياً على متجر Google Play</span>
           </div>
 
-          <h1>
+          <h1 data-i18n-html="heroTitle">
             تطبيق <span class="accent">عالمنا بلس</span><br />
             لتجربة مشاهدة متكاملة
           </h1>
 
-          <p class="hero-desc" id="about">
-            مشغّل وسائط وقوائم ذكي يجمع بين السرعة والأناقة، مصمم خصيصاً ليعمل بسلاسة على هواتف أندرويد وشاشات التلفاز الذكية (Android TV)، مع تنظيم احترافي للمفضلة وسجل المشاهدة وإمكانية التحميل.
+          <p class="hero-desc" id="about" data-i18n="heroDesc">
+            مشغّل وسائط وقوائم ذكي يجمع بين السلاسة والأناقة، مصمم خصيصاً ليعمل بكفاءة عالية على هواتف أندرويد وشاشات Android TV مع دعم كامل للريموت والتحميل والمفضلة.
           </p>
 
           <div class="cta-group">
             <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">
               <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#32BBFF" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.535.235-1.014.61-1.34z"/>
-                <path fill="#32BBFF" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.535.235-1.014.61-1.34z"/>
                 <path fill="#FFCE00" d="M17.252 8.54L13.793 12l3.459 3.46 3.914-2.226c.78-.443.78-2.025 0-2.468L17.252 8.54z"/>
                 <path fill="#F14336" d="M13.793 12L3.61 22.186c.42.357 1.033.437 1.627.1l12.015-6.826L13.793 12z"/>
                 <path fill="#00F076" d="M17.252 8.54L5.237 1.714c-.594-.337-1.207-.257-1.627.1L13.793 12l3.459-3.46z"/>
               </svg>
               <div class="btn-play-text">
-                <small>احصل عليه من</small>
+                <small data-i18n="playSmall">احصل عليه من</small>
                 <strong>Google Play</strong>
               </div>
             </a>
@@ -560,34 +834,38 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true">
                 <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
               </svg>
-              <span>قناة التليكرام الرسمية</span>
+              <span data-i18n="tgBtn">قناة التليكرام الرسمية</span>
             </a>
           </div>
 
           <div class="hero-stats">
             <div class="stat">
               <strong>Android &amp; TV</strong>
-              <span>دعم كامل للمس والريموت</span>
+              <span data-i18n="stat1">دعم اللمس والريموت</span>
             </div>
             <div class="stat">
-              <strong>جودة عالية</strong>
-              <span>تشغيل سلس ومستقر</span>
+              <strong>4K / FHD</strong>
+              <span data-i18n="stat2">تشغيل سلس ومستقر</span>
             </div>
             <div class="stat">
-              <strong>تحديث مستمر</strong>
-              <span>آمن وموثوق عبر المتجر</span>
+              <strong>v3.5.5</strong>
+              <span data-i18n="stat3">أحدث إصدار رسمي</span>
             </div>
           </div>
         </div>
 
-        <div class="preview-wrap">
-          <div class="preview-glow"></div>
-          <div class="preview-frame">
-            <img src="/assets/app-preview.png" alt="واجهة تطبيق عالمنا بلس" />
+        <!-- Real App Screenshots Showcase -->
+        <div class="showcase reveal visible" id="showcase">
+          <div class="showcase-glow"></div>
+          <div class="device-shell" id="deviceShell">
+            <div class="screen-stage">
+              <img src="/assets/screen-playlists.jpg" alt="شاشة قوائم التشغيل في عالمنا بلس" class="screen-img active" id="screen0" />
+              <img src="/assets/screen-livetv.jpg" alt="شاشة البث المباشر في عالمنا بلس" class="screen-img" id="screen1" />
+            </div>
           </div>
-          <div class="preview-badge">
-            <span class="dot"></span>
-            <span>واجهة سينمائية عصرية • v3.5</span>
+          <div class="screen-switcher">
+            <button type="button" class="switch-tab active" data-slide="0" data-i18n="tabPlaylists">قوائم التشغيل</button>
+            <button type="button" class="switch-tab" data-slide="1" data-i18n="tabLive">واجهة البث المباشر</button>
           </div>
         </div>
       </div>
@@ -596,141 +874,294 @@
     <!-- Features -->
     <section class="section" id="features">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">لماذا عالمنا بلس؟</span>
-          <h2>تصميم ذكي وأداء مستقر في كل شاشة</h2>
-          <p>كل ما تحتاجه لتنظيم ومشاهدة وسائطك المفضلة بواجهة بسيطة وسريعة بدون تعقيد.</p>
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="featTag">مميزات التطبيق</span>
+          <h2 data-i18n="featTitle">مصمم للسرعة والسلاسة في كل شاشة</h2>
+          <p data-i18n="featSub">واجهة داكنة مريحة للعين مع تحكم ذكي وتجربة استخدام احترافية بدون تعقيد.</p>
         </div>
 
         <div class="features-grid">
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="feature-icon">
               <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
             </div>
-            <h3>دعم الشاشات والهواتف</h3>
-            <p>تجربة استخدام مخصصة لهواتف أندرويد وأجهزة Android TV مع تحكم كامل عبر الريموت.</p>
+            <h3 data-i18n="f1t">الهواتف وشاشات TV</h3>
+            <p data-i18n="f1d">متوافق بالكامل مع هواتف أندرويد وأجهزة Android TV مع دعم احترافي للريموت كنترول.</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="feature-icon blue">
               <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
             </div>
-            <h3>تنظيم القوائم والباقات</h3>
-            <p>ترتيب القوائم وإعادة تسميتها بسهولة، مع حفظ المفضلة ومتابعة المشاهدة من حيث توقفت.</p>
+            <h3 data-i18n="f2t">إدارة القوائم بمرونة</h3>
+            <p data-i18n="f2d">إضافة القوائم، ترتيبها، إعادة تسميتها، وحفظ المفضلة وسجل المشاهدة بضغطة واحدة.</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="feature-icon">
               <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             </div>
-            <h3>محرك تشغيل فائق</h3>
-            <p>مبني على أحدث تقنيات Media3 لتشغيل مختلف الصيغ وبث عالي الدقة بأقل استهلاك.</p>
+            <h3 data-i18n="f3t">محرك تشغيل متطور</h3>
+            <p data-i18n="f3d">تشغيل مستقر وسريع لمختلف صيغ الفيديو والبث المباشر بأعلى جودة ممكنة.</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card reveal">
             <div class="feature-icon blue">
               <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </div>
-            <h3>التحميل للمشاهدة لاحقاً</h3>
-            <p>إمكانية تنزيل المحتوى وإدارته من قسم التحميلات للمشاهدة في أي وقت بدون إنترنت.</p>
+            <h3 data-i18n="f4t">التحميل للمشاهدة لاحقاً</h3>
+            <p data-i18n="f4d">تنزيل الأفلام والحلقات في الخلفية والوصول إليها في أي وقت عبر قسم التحميلات.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Success Partners -->
-    <section class="section" id="partners">
+    <!-- Single-Row Moving Success Partners -->
+    <section class="partners-section" id="partners">
       <div class="container">
-        <div class="partners-box">
-          <div class="section-head">
-            <span class="section-tag">شركاؤنا</span>
-            <h2>شركاء النجاح</h2>
-            <p>نعتمد على أحدث البنى التحتية والمنصات العالمية لضمان الأمان والسرعة والاستقرار.</p>
-          </div>
+        <div class="section-head reveal">
+          <span class="section-tag" data-i18n="partTag">منصات وتقنيات موثوقة</span>
+          <h2 data-i18n="partTitle">شركاء النجاح</h2>
+          <p data-i18n="partSub">اضغط على أي شريك للتواصل والانضمام إلى قناتنا الرسمية على تليكرام.</p>
+        </div>
+      </div>
 
-          <div class="partners-grid">
-            <div class="partner-card">
-              <div class="partner-logo">
-                <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#32BBFF" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.535.235-1.014.61-1.34z"/>
-                  <path fill="#FFCE00" d="M17.252 8.54L13.793 12l3.459 3.46 3.914-2.226c.78-.443.78-2.025 0-2.468L17.252 8.54z"/>
-                  <path fill="#F14336" d="M13.793 12L3.61 22.186c.42.357 1.033.437 1.627.1l12.015-6.826L13.793 12z"/>
-                  <path fill="#00F076" d="M17.252 8.54L5.237 1.714c-.594-.337-1.207-.257-1.627.1L13.793 12l3.459-3.46z"/>
-                </svg>
-              </div>
-              <div class="partner-name">Google Play</div>
-              <div class="partner-role">منصة التوزيع الرسمية</div>
-            </div>
+      <div class="marquee-wrap reveal" aria-label="Success Partners">
+        <div class="marquee-track" id="marqueeTrack">
+          <!-- Set 1 -->
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 1.8L13.8 12 3.6 22.2c-.4-.3-.6-.8-.6-1.3V3.1c0-.5.2-1 .6-1.3z"/><path fill="#FBBC05" d="M17.3 8.5L13.8 12l3.5 3.5 3.9-2.2c.8-.4.8-2 0-2.5l-3.9-2.3z"/><path fill="#EA4335" d="M13.8 12L3.6 22.2c.4.4 1 .4 1.6.1l12.1-6.8L13.8 12z"/><path fill="#34A853" d="M17.3 8.5L5.2 1.7c-.6-.3-1.2-.3-1.6.1L13.8 12l3.5-3.5z"/></svg>
+            <span>Google Play</span>
+          </a>
 
-            <div class="partner-card">
-              <div class="partner-logo">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
-                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.74 2.48 13.09 2.09 16h19.82c-.39-2.91-1.98-5.26-4.31-6.52zM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
-                </svg>
-              </div>
-              <div class="partner-name">Android TV</div>
-              <div class="partner-role">توافق الشاشات الذكية</div>
-            </div>
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#3DDC84"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.74 2.48 13.09 2.09 16h19.82c-.39-2.91-1.98-5.26-4.31-6.52zM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+            <span>Android TV</span>
+          </a>
 
-            <div class="partner-card">
-              <div class="partner-logo">
-                <svg width="38" height="34" viewBox="0 0 24 24" fill="#F38020" aria-hidden="true">
-                  <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
-                </svg>
-              </div>
-              <div class="partner-name">Cloudflare</div>
-              <div class="partner-role">الحماية وتسريع الشبكة</div>
-            </div>
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#F38020"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            <span>Cloudflare</span>
+          </a>
 
-            <div class="partner-card">
-              <div class="partner-logo">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"/>
-                  <polygon points="10 8 16 12 10 16 10 8" fill="#38BDF8"/>
-                </svg>
-              </div>
-              <div class="partner-name">Media3 Engine</div>
-              <div class="partner-role">محرك التشغيل عالي الدقة</div>
-            </div>
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#26A5E4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.98-1.73 6.64-2.87 7.97-3.43 3.79-1.58 4.58-1.85 5.09-1.86.11 0 .37.03.54.17.14.12.18.28.2.45-.01.07-.01.24-.02.38z"/></svg>
+            <span>Telegram</span>
+          </a>
 
-            <div class="partner-card">
-              <div class="partner-logo">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2.1" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-              </div>
-              <div class="partner-name">WireGuard</div>
-              <div class="partner-role">اتصال آمن ومشفّر</div>
-            </div>
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>WireGuard</span>
+          </a>
 
-            <div class="partner-card">
-              <div class="partner-logo">
-                <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" fill="none" stroke="#FBBC05" stroke-width="2.2"/>
-                  <path d="M12 7v10M7 12h10" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <div class="partner-name">Google AdMob</div>
-              <div class="partner-role">شريك الإعلانات المعتمد</div>
-            </div>
-          </div>
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#FBBC05" stroke-width="2.2"/><path d="M12 7v10M7 12h10" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Google AdMob</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="#38BDF8"/></svg>
+            <span>Android Media3</span>
+          </a>
+
+          <!-- Set 2 (Duplicate for seamless infinite loop) -->
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 1.8L13.8 12 3.6 22.2c-.4-.3-.6-.8-.6-1.3V3.1c0-.5.2-1 .6-1.3z"/><path fill="#FBBC05" d="M17.3 8.5L13.8 12l3.5 3.5 3.9-2.2c.8-.4.8-2 0-2.5l-3.9-2.3z"/><path fill="#EA4335" d="M13.8 12L3.6 22.2c.4.4 1 .4 1.6.1l12.1-6.8L13.8 12z"/><path fill="#34A853" d="M17.3 8.5L5.2 1.7c-.6-.3-1.2-.3-1.6.1L13.8 12l3.5-3.5z"/></svg>
+            <span>Google Play</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#3DDC84"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.74 2.48 13.09 2.09 16h19.82c-.39-2.91-1.98-5.26-4.31-6.52zM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+            <span>Android TV</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#F38020"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            <span>Cloudflare</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#26A5E4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.98-1.73 6.64-2.87 7.97-3.43 3.79-1.58 4.58-1.85 5.09-1.86.11 0 .37.03.54.17.14.12.18.28.2.45-.01.07-.01.24-.02.38z"/></svg>
+            <span>Telegram</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>WireGuard</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#FBBC05" stroke-width="2.2"/><path d="M12 7v10M7 12h10" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Google AdMob</span>
+          </a>
+
+          <a class="partner-pill" href="https://t.me/airx4" target="_blank" rel="noopener" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="#38BDF8"/></svg>
+            <span>Android Media3</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة</div>
+      <div data-i18n="footerCopy">© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة</div>
       <div class="footer-links">
         <a href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">Google Play</a>
-        <a href="https://t.me/airx4" target="_blank" rel="noopener">تيليكرام</a>
+        <a href="https://t.me/airx4" target="_blank" rel="noopener" data-i18n="footerTg">تيليكرام</a>
         <a href="/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      // 1. Scroll Reveal Animations
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = (idx % 4) * 70 + 'ms';
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => observer.observe(el));
+
+      // 2. Real App Screenshot Switcher + Auto-Play
+      const imgs = [document.getElementById('screen0'), document.getElementById('screen1')];
+      const tabs = document.querySelectorAll('.switch-tab');
+      let currentSlide = 0;
+
+      function showSlide(index) {
+        currentSlide = index;
+        imgs.forEach((img, i) => img.classList.toggle('active', i === index));
+        tabs.forEach((tab, i) => tab.classList.toggle('active', i === index));
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => showSlide(Number(tab.dataset.slide)));
+      });
+
+      setInterval(() => {
+        showSlide((currentSlide + 1) % imgs.length);
+      }, 4500);
+
+      // 3. Subtle 3D Tilt on Desktop Hover
+      const showcase = document.getElementById('showcase');
+      const shell = document.getElementById('deviceShell');
+      if (showcase && shell && window.matchMedia('(pointer: fine)').matches) {
+        showcase.addEventListener('mousemove', (e) => {
+          const rect = showcase.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          shell.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+        });
+        showcase.addEventListener('mouseleave', () => {
+          shell.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 4. Bilingual AR / EN Switcher
+      const i18n = {
+        ar: {
+          brandName: 'عالمنا بلس',
+          navAbout: 'عن التطبيق',
+          navFeatures: 'المميزات',
+          navPartners: 'شركاء النجاح',
+          navCta: 'تحميل التطبيق',
+          heroBadge: 'متوفر رسمياً على متجر Google Play',
+          heroTitle: 'تطبيق <span class="accent">عالمنا بلس</span><br />لتجربة مشاهدة متكاملة',
+          heroDesc: 'مشغّل وسائط وقوائم ذكي يجمع بين السلاسة والأناقة، مصمم خصيصاً ليعمل بكفاءة عالية على هواتف أندرويد وشاشات Android TV مع دعم كامل للريموت والتحميل والمفضلة.',
+          playSmall: 'احصل عليه من',
+          tgBtn: 'قناة التليكرام الرسمية',
+          stat1: 'دعم اللمس والريموت',
+          stat2: 'تشغيل سلس ومستقر',
+          stat3: 'أحدث إصدار رسمي',
+          tabPlaylists: 'قوائم التشغيل',
+          tabLive: 'واجهة البث المباشر',
+          featTag: 'مميزات التطبيق',
+          featTitle: 'مصمم للسرعة والسلاسة في كل شاشة',
+          featSub: 'واجهة داكنة مريحة للعين مع تحكم ذكي وتجربة استخدام احترافية بدون تعقيد.',
+          f1t: 'الهواتف وشاشات TV',
+          f1d: 'متوافق بالكامل مع هواتف أندرويد وأجهزة Android TV مع دعم احترافي للريموت كنترول.',
+          f2t: 'إدارة القوائم بمرونة',
+          f2d: 'إضافة القوائم، ترتيبها، إعادة تسميتها، وحفظ المفضلة وسجل المشاهدة بضغطة واحدة.',
+          f3t: 'محرك تشغيل متطور',
+          f3d: 'تشغيل مستقر وسريع لمختلف صيغ الفيديو والبث المباشر بأعلى جودة ممكنة.',
+          f4t: 'التحميل للمشاهدة لاحقاً',
+          f4d: 'تنزيل الأفلام والحلقات في الخلفية والوصول إليها في أي وقت عبر قسم التحميلات.',
+          partTag: 'منصات وتقنيات موثوقة',
+          partTitle: 'شركاء النجاح',
+          partSub: 'اضغط على أي شريك للتواصل والانضمام إلى قناتنا الرسمية على تليكرام.',
+          footerCopy: '© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة',
+          footerTg: 'تيليكرام'
+        },
+        en: {
+          brandName: 'Alammna Plus',
+          navAbout: 'About',
+          navFeatures: 'Features',
+          navPartners: 'Partners',
+          navCta: 'Download App',
+          heroBadge: 'Officially Available on Google Play',
+          heroTitle: '<span class="accent">Alammna Plus</span><br />Smart Media Experience',
+          heroDesc: 'A sleek, high-performance media and playlist player built for Android phones and Android TVs, featuring remote control navigation, offline downloads, and favorites.',
+          playSmall: 'GET IT ON',
+          tgBtn: 'Official Telegram',
+          stat1: 'Touch & TV Remote',
+          stat2: 'Ultra Smooth Playback',
+          stat3: 'Latest Official Release',
+          tabPlaylists: 'Playlists Screen',
+          tabLive: 'Live TV Player',
+          featTag: 'App Features',
+          featTitle: 'Engineered for Speed on Every Screen',
+          featSub: 'Eye-friendly dark interface with smart controls and a seamless experience.',
+          f1t: 'Phones & Android TV',
+          f1d: 'Fully optimized for Android smartphones and Smart TVs with complete D-pad remote support.',
+          f2t: 'Flexible Playlists',
+          f2d: 'Add, reorder, and rename playlists while syncing favorites and watch history effortlessly.',
+          f3t: 'Next-Gen Media Engine',
+          f3d: 'Powered by Media3 for fast, rock-solid playback across all streams and video formats.',
+          f4t: 'Offline Downloads',
+          f4d: 'Download movies and episodes in the background and watch anytime from Downloads.',
+          partTag: 'Trusted Platforms & Tech',
+          partTitle: 'Success Partners',
+          partSub: 'Tap any partner badge to join our official Telegram channel.',
+          footerCopy: '© 2026 Alammna Plus — All Rights Reserved',
+          footerTg: 'Telegram'
+        }
+      };
+
+      let currentLang = localStorage.getItem('alammna_lang') || 'ar';
+      const langToggle = document.getElementById('langToggle');
+      const langLabel = document.getElementById('langLabel');
+
+      function applyLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('alammna_lang', lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        langLabel.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+        const dict = i18n[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => {
+          const key = el.dataset.i18nHtml;
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      }
+
+      langToggle.addEventListener('click', () => {
+        applyLang(currentLang === 'ar' ? 'en' : 'ar');
+      });
+
+      if (currentLang === 'en') applyLang('en');
+    })();
+  </script>
 </body>
 </html>
