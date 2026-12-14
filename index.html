@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالمنا بلس | Alammna Plus — المشغّل الذكي للوسائط والقنوات</title>
+  <meta name="description" content="تطبيق عالمنا بلس (Alammna Plus) مشغل وسائط وقوائم احترافي لهواتف أندرويد وشاشات Android TV، بواجهة عصرية، جودة عرض فائقة، ودعم التحميل والمفضلة." />
+  <meta name="keywords" content="عالمنا بلس, Alammna Plus, Alammna+, مشغل وسائط, Android TV, Google Play" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="عالمنا بلس | Alammna Plus" />
+  <meta property="og:description" content="تجربة مشاهدة سينمائية متكاملة على هواتف أندرويد وشاشات Android TV. متوفر الآن على Google Play." />
+  <meta property="og:url" content="https://alammna.us.ci/" />
+  <meta property="og:image" content="https://alammna.us.ci/assets/app-icon.jpg" />
+  <link rel="icon" type="image/jpeg" href="/assets/app-icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --bg-soft: #0f131c;
+      --card: #131824;
+      --card-hover: #181f2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-blue: rgba(56, 189, 248, 0.25);
+      --red: #e50914;
+      --red-dark: #b91c1c;
+      --blue: #38bdf8;
+      --blue-dark: #0284c7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(229, 9, 20, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.13), transparent 38%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(8, 10, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(229, 9, 20, 0.42);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--border-blue);
+      color: var(--blue);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 10px var(--blue);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #fff 20%, var(--blue) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #0d111a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 22px;
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-play:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.18);
+    }
+
+    .btn-play-text small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+
+    .btn-play-text strong {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .btn-tg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-tg:hover {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--border-blue);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Device Preview */
+    .preview-wrap {
+      position: relative;
+    }
+
+    .preview-glow {
+      position: absolute;
+      inset: -16px;
+      background: radial-gradient(circle at center, rgba(229, 9, 20, 0.22), rgba(56, 189, 248, 0.16), transparent 70%);
+      filter: blur(28px);
+      z-index: 0;
+    }
+
+    .preview-frame {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(145deg, #1b2232, #0d1017);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .preview-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .preview-badge {
+      position: absolute;
+      bottom: -14px;
+      left: 20px;
+      z-index: 2;
+      background: rgba(15, 19, 28, 0.94);
+      border: 1px solid var(--border-blue);
+      backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-badge .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: var(--border-blue);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: rgba(229, 9, 20, 0.12);
+      border: 1px solid rgba(229, 9, 20, 0.25);
+      color: var(--red);
+    }
+
+    .feature-icon.blue {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.25);
+      color: var(--blue);
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* Partners */
+    .partners-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .partner-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .partner-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .partner-logo {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .partner-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .partner-role {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--blue); }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 38px 0 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-group { flex-direction: column; align-items: stretch; }
+      .btn-play, .btn-tg { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="/assets/app-icon.jpg" alt="شعار عالمنا بلس" />
+        <div class="brand-text">
+          <strong>عالمنا بلس</strong>
+          <span>ALAMMNA PLUS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">عن التطبيق</a>
+        <a href="#features">المميزات</a>
+        <a href="#partners">شركاء النجاح</a>
+      </nav>
+
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">
+        تحميل من المتجر
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            متوفر رسمياً على متجر Google Play
+          </div>
+
+          <h1>
+            تطبيق <span class="accent">عالمنا بلس</span><br />
+            لتجربة مشاهدة متكاملة
+          </h1>
+
+          <p class="hero-desc" id="about">
+            مشغّل وسائط وقوائم ذكي يجمع بين السرعة والأناقة، مصمم خصيصاً ليعمل بسلاسة على هواتف أندرويد وشاشات التلفاز الذكية (Android TV)، مع تنظيم احترافي للمفضلة وسجل المشاهدة وإمكانية التحميل.
+          </p>
+
+          <div class="cta-group">
+            <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#32BBFF" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.535.235-1.014.61-1.34z"/>
+                <path fill="#32BBFF" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.535.235-1.014.61-1.34z"/>
+                <path fill="#FFCE00" d="M17.252 8.54L13.793 12l3.459 3.46 3.914-2.226c.78-.443.78-2.025 0-2.468L17.252 8.54z"/>
+                <path fill="#F14336" d="M13.793 12L3.61 22.186c.42.357 1.033.437 1.627.1l12.015-6.826L13.793 12z"/>
+                <path fill="#00F076" d="M17.252 8.54L5.237 1.714c-.594-.337-1.207-.257-1.627.1L13.793 12l3.459-3.46z"/>
+              </svg>
+              <div class="btn-play-text">
+                <small>احصل عليه من</small>
+                <strong>Google Play</strong>
+              </div>
+            </a>
+
+            <a class="btn-tg" href="https://t.me/airx4" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+              <span>قناة التليكرام الرسمية</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Android &amp; TV</strong>
+              <span>دعم كامل للمس والريموت</span>
+            </div>
+            <div class="stat">
+              <strong>جودة عالية</strong>
+              <span>تشغيل سلس ومستقر</span>
+            </div>
+            <div class="stat">
+              <strong>تحديث مستمر</strong>
+              <span>آمن وموثوق عبر المتجر</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <div class="preview-glow"></div>
+          <div class="preview-frame">
+            <img src="/assets/app-preview.png" alt="واجهة تطبيق عالمنا بلس" />
+          </div>
+          <div class="preview-badge">
+            <span class="dot"></span>
+            <span>واجهة سينمائية عصرية • v3.5</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">لماذا عالمنا بلس؟</span>
+          <h2>تصميم ذكي وأداء مستقر في كل شاشة</h2>
+          <p>كل ما تحتاجه لتنظيم ومشاهدة وسائطك المفضلة بواجهة بسيطة وسريعة بدون تعقيد.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3>دعم الشاشات والهواتف</h3>
+            <p>تجربة استخدام مخصصة لهواتف أندرويد وأجهزة Android TV مع تحكم كامل عبر الريموت.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>تنظيم القوائم والباقات</h3>
+            <p>ترتيب القوائم وإعادة تسميتها بسهولة، مع حفظ المفضلة ومتابعة المشاهدة من حيث توقفت.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <h3>محرك تشغيل فائق</h3>
+            <p>مبني على أحدث تقنيات Media3 لتشغيل مختلف الصيغ وبث عالي الدقة بأقل استهلاك.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon blue">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>التحميل للمشاهدة لاحقاً</h3>
+            <p>إمكانية تنزيل المحتوى وإدارته من قسم التحميلات للمشاهدة في أي وقت بدون إنترنت.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Partners -->
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="partners-box">
+          <div class="section-head">
+            <span class="section-tag">شركاؤنا</span>
+            <h2>شركاء النجاح</h2>
+            <p>نعتمد على أحدث البنى التحتية والمنصات العالمية لضمان الأمان والسرعة والاستقرار.</p>
+          </div>
+
+          <div class="partners-grid">
+            <div class="partner-card">
+              <div class="partner-logo">
+                <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#32BBFF" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.535.235-1.014.61-1.34z"/>
+                  <path fill="#FFCE00" d="M17.252 8.54L13.793 12l3.459 3.46 3.914-2.226c.78-.443.78-2.025 0-2.468L17.252 8.54z"/>
+                  <path fill="#F14336" d="M13.793 12L3.61 22.186c.42.357 1.033.437 1.627.1l12.015-6.826L13.793 12z"/>
+                  <path fill="#00F076" d="M17.252 8.54L5.237 1.714c-.594-.337-1.207-.257-1.627.1L13.793 12l3.459-3.46z"/>
+                </svg>
+              </div>
+              <div class="partner-name">Google Play</div>
+              <div class="partner-role">منصة التوزيع الرسمية</div>
+            </div>
+
+            <div class="partner-card">
+              <div class="partner-logo">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C4.07 10.74 2.48 13.09 2.09 16h19.82c-.39-2.91-1.98-5.26-4.31-6.52zM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                </svg>
+              </div>
+              <div class="partner-name">Android TV</div>
+              <div class="partner-role">توافق الشاشات الذكية</div>
+            </div>
+
+            <div class="partner-card">
+              <div class="partner-logo">
+                <svg width="38" height="34" viewBox="0 0 24 24" fill="#F38020" aria-hidden="true">
+                  <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+                </svg>
+              </div>
+              <div class="partner-name">Cloudflare</div>
+              <div class="partner-role">الحماية وتسريع الشبكة</div>
+            </div>
+
+            <div class="partner-card">
+              <div class="partner-logo">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polygon points="10 8 16 12 10 16 10 8" fill="#38BDF8"/>
+                </svg>
+              </div>
+              <div class="partner-name">Media3 Engine</div>
+              <div class="partner-role">محرك التشغيل عالي الدقة</div>
+            </div>
+
+            <div class="partner-card">
+              <div class="partner-logo">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E50914" stroke-width="2.1" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <div class="partner-name">WireGuard</div>
+              <div class="partner-role">اتصال آمن ومشفّر</div>
+            </div>
+
+            <div class="partner-card">
+              <div class="partner-logo">
+                <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="#FBBC05" stroke-width="2.2"/>
+                  <path d="M12 7v10M7 12h10" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="partner-name">Google AdMob</div>
+              <div class="partner-role">شريك الإعلانات المعتمد</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة</div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.alamna.plus" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://t.me/airx4" target="_blank" rel="noopener">تيليكرام</a>
+        <a href="/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
