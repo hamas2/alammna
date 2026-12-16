@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /*.json$
+Disallow: /functions/
+Disallow: /*.py$
 
 Sitemap: https://alammna.us.ci/sitemap.xml
