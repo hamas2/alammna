@@ -1,7 +1,15 @@
 {
   "ads_enabled": true,
-  "provider": "admob",
+  "provider": "unity",
+  "unity": {
+    "enabled": true,
+    "game_id": "6251774",
+    "banner_placement_id": "Banner_Android",
+    "test_mode": false
+  },
   "admob": {
+    "enabled": false,
+    "fallback_enabled": false,
     "app_id": "ca-app-pub-3275716632986477~3315332858",
     "banner_id": "ca-app-pub-3275716632986477/3698155431",
     "native_id": "ca-app-pub-3275716632986477/7561378824",
@@ -9,39 +17,34 @@
     "test_mode": true
   },
   "vip_dialog": {
-    "enabled": true,
+    "enabled": false,
     "ad_format": "native",
-    "fallback_interstitial": true,
-    "countdown_seconds": 10,
-    "skip_enabled": true,
     "lists": {
       "1": false,
-      "2": true,
-      "3": true,
-      "4": true
+      "2": false,
+      "3": false,
+      "4": false
     }
   },
   "support_ad": {
-    "enabled": true,
-    "ad_format": "native",
-    "fallback_interstitial": true,
-    "countdown_seconds": 10
+    "enabled": false,
+    "ad_format": "native"
   },
   "banners": {
     "enabled": true,
-    "provider": "admob",
+    "provider": "unity",
     "position": "bottom",
     "width": 320,
     "height": 50,
     "enabled_on_tv": true,
     "placements": {
-      "login": true,
       "home": true,
+      "live": true,
+      "movies": true,
+      "series": true,
       "details": true,
-      "settings": true,
-      "movies": false,
-      "series": false,
-      "live": false
+      "login": true,
+      "settings": true
     },
     "themes": {
       "theme_1": true,
@@ -49,5 +52,5 @@
       "theme_3": true
     }
   },
-  "refresh_interval_minutes": 30
+  "refresh_interval_minutes": 1
 }
