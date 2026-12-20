@@ -5,7 +5,7 @@
     "enabled": true,
     "game_id": "6251774",
     "banner_placement_id": "Banner_Android",
-    "test_mode": true
+    "test_mode": false
   },
   "admob": {
     "enabled": false,
