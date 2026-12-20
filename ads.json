@@ -5,7 +5,7 @@
     "enabled": true,
     "game_id": "6251774",
     "banner_placement_id": "Banner_Android",
-    "test_mode": false
+    "test_mode": true
   },
   "admob": {
     "enabled": true,
@@ -17,18 +17,23 @@
     "test_mode": true
   },
   "vip_dialog": {
-    "enabled": false,
-    "ad_format": "native",
+    "enabled": true,
+    "ad_format": "banner",
+    "fallback_interstitial": false,
+    "countdown_seconds": 5,
+    "skip_enabled": true,
     "lists": {
-      "1": false,
-      "2": false,
-      "3": false,
-      "4": false
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
     }
   },
   "support_ad": {
     "enabled": false,
-    "ad_format": "native"
+    "ad_format": "banner",
+    "fallback_interstitial": false,
+    "countdown_seconds": 5
   },
   "banners": {
     "enabled": true,
