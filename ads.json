@@ -8,8 +8,8 @@
     "test_mode": false
   },
   "admob": {
-    "enabled": false,
-    "fallback_enabled": false,
+    "enabled": true,
+    "fallback_enabled": true,
     "app_id": "ca-app-pub-3275716632986477~3315332858",
     "banner_id": "ca-app-pub-3275716632986477/3698155431",
     "native_id": "ca-app-pub-3275716632986477/7561378824",
