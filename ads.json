@@ -1,24 +1,29 @@
 {
   "ads_enabled": true,
-  "provider": "unity",
-  "unity": {
+  "provider": "adsterra",
+  "smartlink": {
     "enabled": true,
+    "url": "https://asiafilm.org/4/1745a82362b3869959169641777b7636",
+    "open_mode": "webview"
+  },
+  "unity": {
+    "enabled": false,
     "game_id": "6251774",
     "banner_placement_id": "Banner_Android",
     "test_mode": false
   },
   "admob": {
-    "enabled": true,
-    "fallback_enabled": true,
+    "enabled": false,
+    "fallback_enabled": false,
     "app_id": "ca-app-pub-3275716632986477~3315332858",
     "banner_id": "ca-app-pub-3275716632986477/3698155431",
     "native_id": "ca-app-pub-3275716632986477/7561378824",
     "rewarded_id": "ca-app-pub-3275716632986477/5175209432",
-    "test_mode": true
+    "test_mode": false
   },
   "vip_dialog": {
     "enabled": true,
-    "ad_format": "banner",
+    "ad_format": "smartlink",
     "fallback_interstitial": false,
     "countdown_seconds": 5,
     "skip_enabled": true,
@@ -30,21 +35,24 @@
     }
   },
   "support_ad": {
-    "enabled": false,
-    "ad_format": "banner",
+    "enabled": true,
+    "ad_format": "smartlink",
     "fallback_interstitial": false,
     "countdown_seconds": 5
   },
   "banners": {
     "enabled": true,
-    "provider": "unity",
+    "provider": "adsterra",
+    "adsterra_banner_key": "e2fb2de8d4dbaa581c5b69ab4a17c3e1",
+    "adsterra_banner_host": "czernik.org",
+    "adsterra_banner_script_url": "https://czernik.org/22/e2fb2de8d4dbaa581c5b69ab4a17c3e1",
     "position": "bottom",
     "width": 320,
     "height": 50,
     "enabled_on_tv": true,
     "placements": {
       "home": true,
-      "live": true,
+      "live": false,
       "movies": true,
       "series": true,
       "details": true,
