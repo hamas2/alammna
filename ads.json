@@ -25,7 +25,7 @@
     "enabled": true,
     "ad_format": "smartlink",
     "fallback_interstitial": false,
-    "countdown_seconds": 5,
+    "countdown_seconds": 10,
     "skip_enabled": true,
     "lists": {
       "1": true,
@@ -38,7 +38,7 @@
     "enabled": true,
     "ad_format": "smartlink",
     "fallback_interstitial": false,
-    "countdown_seconds": 5
+    "countdown_seconds": 10
   },
   "banners": {
     "enabled": true,
