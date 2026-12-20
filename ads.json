@@ -15,7 +15,7 @@
     "countdown_seconds": 10,
     "skip_enabled": true,
     "lists": {
-      "1": true,
+      "1": false,
       "2": true,
       "3": true,
       "4": true
