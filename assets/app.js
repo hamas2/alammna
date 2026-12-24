@@ -102,6 +102,8 @@
           playStrong: 'تحميل التطبيق الآن',
           playDownloading: 'جاري بدء التحميل...',
           tgBtn: 'قناة التليكرام الرسمية',
+          actCodeLabel: 'كود تفعيل التطبيق',
+          actCodeHint: 'أدخل هذا الكود داخل التطبيق لتفعيله والدخول مباشرة',
           tvCodeLabel: 'كود DOWLOUNDER الشاشات',
           tvCodeHint: 'افتح تطبيق Downloader على التلفاز وأدخل الكود للتحميل المباشر',
           tvCodeCopy: 'نسخ الكود',
@@ -149,6 +151,8 @@
           playStrong: 'Download App Now',
           playDownloading: 'Starting download...',
           tgBtn: 'Official Telegram',
+          actCodeLabel: 'App Activation Code',
+          actCodeHint: 'Enter this code inside the app to activate & start watching',
           tvCodeLabel: 'TV Downloader Code',
           tvCodeHint: 'Open Downloader app on Android TV & enter code for direct download',
           tvCodeCopy: 'Copy Code',
@@ -230,13 +234,13 @@
         });
       }
 
-      // 6. Copy Android TV Downloader Code (6770003)
-      const copyTvCodeBtn = document.getElementById('copyTvCodeBtn');
-      if (copyTvCodeBtn) {
-        const copyLabel = copyTvCodeBtn.querySelector('span');
+      // 6. Copy Code Buttons (Activation Code 2027 & TV Downloader Code 6770003)
+      document.querySelectorAll('.tv-code-copy').forEach((btn) => {
+        const copyLabel = btn.querySelector('span');
         let copyTimer = null;
-        copyTvCodeBtn.addEventListener('click', async () => {
-          const code = copyTvCodeBtn.dataset.code || '6770003';
+        btn.addEventListener('click', async () => {
+          const code = btn.dataset.code || '';
+          if (!code) return;
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               await navigator.clipboard.writeText(code);
@@ -251,13 +255,13 @@
               document.body.removeChild(ta);
             }
           } catch (_) {}
-          copyTvCodeBtn.classList.add('copied');
+          btn.classList.add('copied');
           if (copyLabel) copyLabel.textContent = i18n[currentLang].tvCodeCopied;
           clearTimeout(copyTimer);
           copyTimer = setTimeout(() => {
-            copyTvCodeBtn.classList.remove('copied');
+            btn.classList.remove('copied');
             if (copyLabel) copyLabel.textContent = i18n[currentLang].tvCodeCopy;
           }, 2200);
         });
-      }
+      });
     })();
