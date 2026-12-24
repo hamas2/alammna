@@ -95,11 +95,17 @@
           navBlog: 'مدونة عالمنا',
           navCompany: 'شركتنا',
           navPartners: 'شركاء النجاح',
-          heroBadge: 'متوفر رسمياً على متجر Google Play',
+          heroBadge: 'الإصدار الجديد v3.5.7 — تحميل مباشر',
           heroTitle: 'تطبيق <span class="accent">عالمنا بلس</span><br />لتجربة مشاهدة متكاملة',
           heroDesc: 'مشغّل وسائط وقوائم ذكي يجمع بين السلاسة والأناقة، مصمم خصيصاً ليعمل بكفاءة عالية على هواتف أندرويد وشاشات Android TV مع دعم كامل للريموت والتحميل والمفضلة.',
-          playSmall: 'احصل عليه من',
+          playSmall: 'تحميل مباشر — v3.5.7',
+          playStrong: 'تحميل التطبيق الآن',
+          playDownloading: 'جاري بدء التحميل...',
           tgBtn: 'قناة التليكرام الرسمية',
+          tvCodeLabel: 'كود DOWLOUNDER الشاشات',
+          tvCodeHint: 'افتح تطبيق Downloader على التلفاز وأدخل الكود للتحميل المباشر',
+          tvCodeCopy: 'نسخ الكود',
+          tvCodeCopied: 'تم النسخ ✓',
           stat1: 'دعم اللمس والريموت',
           stat2: 'تشغيل سلس ومستقر',
           stat3: 'أحدث إصدار رسمي',
@@ -126,6 +132,7 @@
           partTitle: 'شركاء النجاح',
           partSub: 'اضغط على أي شريك للتواصل والانضمام إلى قناتنا الرسمية على تليكرام.',
           footerCopy: '© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة',
+          footerDownload: 'تحميل التطبيق',
           footerTg: 'تيليكرام'
         },
         en: {
@@ -135,11 +142,17 @@
           navBlog: 'Alammna Blog',
           navCompany: 'Our Company',
           navPartners: 'Partners',
-          heroBadge: 'Officially Available on Google Play',
+          heroBadge: 'New Release v3.5.7 — Direct Download',
           heroTitle: '<span class="accent">Alammna Plus</span><br />Smart Media Experience',
           heroDesc: 'A sleek, high-performance media and playlist player built for Android phones and Android TVs, featuring remote control navigation, offline downloads, and favorites.',
-          playSmall: 'GET IT ON',
+          playSmall: 'Direct Download — v3.5.7',
+          playStrong: 'Download App Now',
+          playDownloading: 'Starting download...',
           tgBtn: 'Official Telegram',
+          tvCodeLabel: 'TV Downloader Code',
+          tvCodeHint: 'Open Downloader app on Android TV & enter code for direct download',
+          tvCodeCopy: 'Copy Code',
+          tvCodeCopied: 'Copied ✓',
           stat1: 'Touch & TV Remote',
           stat2: 'Ultra Smooth Playback',
           stat3: 'Latest Official Release',
@@ -166,6 +179,7 @@
           partTitle: 'Success Partners',
           partSub: 'Tap any partner badge to join our official Telegram channel.',
           footerCopy: '© 2026 Alammna Plus — All Rights Reserved',
+          footerDownload: 'Download App',
           footerTg: 'Telegram'
         }
       };
@@ -197,4 +211,53 @@
       });
 
       if (currentLang === 'en') applyLang('en');
+
+      // 5. Direct Download Button Feedback (keeps native same-origin attachment download)
+      const directDownloadBtn = document.getElementById('directDownloadBtn');
+      if (directDownloadBtn) {
+        const strongEl = directDownloadBtn.querySelector('strong');
+        let resetTimer = null;
+        directDownloadBtn.addEventListener('click', () => {
+          if (!strongEl) return;
+          const dict = i18n[currentLang];
+          directDownloadBtn.classList.add('is-downloading');
+          strongEl.textContent = dict.playDownloading;
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            directDownloadBtn.classList.remove('is-downloading');
+            strongEl.textContent = i18n[currentLang].playStrong;
+          }, 3000);
+        });
+      }
+
+      // 6. Copy Android TV Downloader Code (6770003)
+      const copyTvCodeBtn = document.getElementById('copyTvCodeBtn');
+      if (copyTvCodeBtn) {
+        const copyLabel = copyTvCodeBtn.querySelector('span');
+        let copyTimer = null;
+        copyTvCodeBtn.addEventListener('click', async () => {
+          const code = copyTvCodeBtn.dataset.code || '6770003';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(code);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = code;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+          } catch (_) {}
+          copyTvCodeBtn.classList.add('copied');
+          if (copyLabel) copyLabel.textContent = i18n[currentLang].tvCodeCopied;
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            copyTvCodeBtn.classList.remove('copied');
+            if (copyLabel) copyLabel.textContent = i18n[currentLang].tvCodeCopy;
+          }, 2200);
+        });
+      }
     })();

@@ -59,8 +59,9 @@
     "alternateName": "عالمنا بلس",
     "operatingSystem": "ANDROID",
     "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "3.5.7",
     "url": "https://alammna.us.ci/",
-    "downloadUrl": "https://github.com/hamas2/alammna/raw/refs/heads/main/Alammna+.apk",
+    "downloadUrl": "https://alammna.us.ci/download",
     "image": "https://alammna.us.ci/assets/app-icon.jpg",
     "offers": {
       "@type": "Offer",
@@ -70,7 +71,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/app.css?v=5" />
+  <link rel="stylesheet" href="/assets/app.css?v=6" />
 </head>
 <body>
 
@@ -116,7 +117,7 @@
         <div class="reveal visible">
           <div class="pill">
             <span class="pill-dot"></span>
-            <span data-i18n="heroBadge">متوفر الآن — حمّل التطبيق</span>
+            <span data-i18n="heroBadge">الإصدار الجديد v3.5.7 — تحميل مباشر</span>
           </div>
 
           <h1 data-i18n-html="heroTitle">
@@ -129,14 +130,14 @@
           </p>
 
           <div class="cta-group">
-            <a class="btn-play" href="https://github.com/hamas2/alammna/raw/refs/heads/main/Alammna+.apk" target="_blank" rel="noopener">
+            <a class="btn-play" id="directDownloadBtn" href="/download" download="Alammna+.apk">
               <!-- Android Icon -->
               <svg width="28" height="28" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
                 <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
               </svg>
               <div class="btn-play-text">
-                <small data-i18n="playSmall">تحميل</small>
-                <strong data-i18n="playStrong">مباشر</strong>
+                <small data-i18n="playSmall">تحميل مباشر — v3.5.7</small>
+                <strong data-i18n="playStrong">تحميل التطبيق الآن</strong>
               </div>
             </a>
 
@@ -146,6 +147,26 @@
               </svg>
               <span data-i18n="tgBtn">قناة التليكرام الرسمية</span>
             </a>
+          </div>
+
+          <!-- Android TV Downloader Code Card -->
+          <div class="tv-code-card" aria-label="كود DOWLOUNDER الشاشات">
+            <div class="tv-code-main">
+              <div class="tv-code-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              </div>
+              <div class="tv-code-info">
+                <span class="tv-code-label" data-i18n="tvCodeLabel">كود DOWLOUNDER الشاشات</span>
+                <span class="tv-code-hint" data-i18n="tvCodeHint">افتح تطبيق Downloader على التلفاز وأدخل الكود للتحميل المباشر</span>
+              </div>
+            </div>
+            <div class="tv-code-actions">
+              <span class="tv-code-badge" id="tvDownloaderCode">6770003</span>
+              <button type="button" class="tv-code-copy" id="copyTvCodeBtn" data-code="6770003">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="tvCodeCopy">نسخ الكود</span>
+              </button>
+            </div>
           </div>
 
           <div class="hero-stats">
@@ -158,7 +179,7 @@
               <span data-i18n="stat2">تشغيل سلس ومستقر</span>
             </div>
             <div class="stat">
-              <strong>v3.5.5</strong>
+              <strong>v3.5.7</strong>
               <span data-i18n="stat3">أحدث إصدار رسمي</span>
             </div>
           </div>
@@ -382,7 +403,7 @@
     <div class="container footer-inner">
       <div data-i18n="footerCopy">© 2026 عالمنا بلس (Alammna Plus) — جميع الحقوق محفوظة</div>
       <div class="footer-links">
-        <a href="https://alammna.us.ci/download" target="_blank" rel="noopener" data-i18n="footerDownload">تحميل التطبيق</a>
+        <a href="/download" download="Alammna+.apk" data-i18n="footerDownload">تحميل التطبيق</a>
         <a href="https://alamna.live" target="_blank" rel="noopener" data-i18n="navBlog">مدونة عالمنا</a>
         <a href="https://t.me/airx4" target="_blank" rel="noopener" data-i18n="footerTg">تيليكرام</a>
       </div>
@@ -395,6 +416,6 @@
     <img id="lbImg" src="" alt="" />
   </div>
 
-  <script src="/assets/app.js?v=5" defer></script>
+  <script src="/assets/app.js?v=6" defer></script>
 </body>
 </html>
