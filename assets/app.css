@@ -19,3 +19,17 @@
 .tv-code-card.activation-card .tv-code-badge{background:rgba(61,220,132,.16);border-color:rgba(61,220,132,.48);color:#86efac}
 .tv-codes-stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .tv-codes-stack .tv-code-card{margin-top:0}
+
+/* Live Firebase Installs Counter in Navbar Header */
+.nav-actions{display:flex;align-items:center;gap:10px}
+.live-counter{position:relative;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(16,24,34,.82);border:1px solid rgba(61,220,132,.28);color:#f8fafc;font-size:.82rem;font-weight:700;line-height:1;transition:border-color .35s,box-shadow .35s,transform .35s;user-select:none}
+.live-counter.is-loading{opacity:.72}
+.live-counter.is-bump{border-color:rgba(61,220,132,.78);box-shadow:0 0 18px rgba(61,220,132,.32);transform:scale(1.04)}
+.live-counter-dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;flex-shrink:0;animation:liveDotPulse 2s ease-in-out infinite}
+@keyframes liveDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.live-counter-num{font-family:'Plus Jakarta Sans',monospace;font-variant-numeric:tabular-nums;font-weight:800;font-size:.88rem;color:#86efac;direction:ltr;display:inline-block;transition:transform .25s ease}
+.live-counter.is-bump .live-counter-num{transform:translateY(-1px)}
+.live-counter-label{color:#cbd5e1;font-size:.76rem;font-weight:600}
+.live-counter-delta{position:absolute;top:-10px;inset-inline-end:8px;font-family:'Plus Jakarta Sans',monospace;font-size:.72rem;font-weight:800;color:#86efac;background:rgba(16,32,26,.95);border:1px solid rgba(61,220,132,.55);border-radius:999px;padding:2px 6px;pointer-events:none;opacity:0;animation:deltaFloat 1.5s ease-out forwards}
+@keyframes deltaFloat{0%{opacity:0;transform:translateY(4px) scale(.85)}18%{opacity:1;transform:translateY(-2px) scale(1)}80%{opacity:1;transform:translateY(-12px) scale(1)}100%{opacity:0;transform:translateY(-18px) scale(.95)}}
+@media (max-width:640px){.nav-actions{gap:6px}.live-counter{padding:5px 9px;gap:5px;font-size:.74rem}.live-counter-num{font-size:.8rem}.live-counter-label{font-size:.7rem}}

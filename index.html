@@ -71,7 +71,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/app.css?v=7" />
+  <link rel="stylesheet" href="/assets/app.css?v=8" />
 </head>
 <body>
 
@@ -102,6 +102,11 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="live-counter is-loading" id="liveInstallCounter" title="إجمالي التحميلات الحقيقي (مباشر)">
+          <span class="live-counter-dot" aria-hidden="true"></span>
+          <span class="live-counter-num" id="liveInstallNum">—</span>
+          <span class="live-counter-label" data-i18n="navInstalls">تحميل</span>
+        </div>
         <button type="button" class="lang-btn" id="langToggle" aria-label="Change language">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
           <span id="langLabel">EN</span>
@@ -437,6 +442,6 @@
     <img id="lbImg" src="" alt="" />
   </div>
 
-  <script src="/assets/app.js?v=7" defer></script>
+  <script src="/assets/app.js?v=8" defer></script>
 </body>
 </html>
