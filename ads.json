@@ -25,7 +25,7 @@
     "enabled": true,
     "ad_format": "smartlink",
     "fallback_interstitial": false,
-    "countdown_seconds": 10,
+    "countdown_seconds": 12,
     "skip_enabled": true,
     "lists": {
       "1": true,
@@ -49,21 +49,21 @@
     "position": "bottom",
     "width": 320,
     "height": 50,
-    "enabled_on_tv": true,
+    "enabled_on_tv": false,
     "placements": {
       "home": true,
       "live": false,
-      "movies": true,
-      "series": true,
+      "movies": false,
+      "series": false,
       "details": true,
-      "login": true,
-      "settings": true
+      "login": false,
+      "settings": false
     },
     "themes": {
       "theme_1": true,
       "theme_2": true,
-      "theme_3": true
+      "theme_3": false
     }
   },
-  "refresh_interval_minutes": 1
+  "refresh_interval_minutes": 5
 }
