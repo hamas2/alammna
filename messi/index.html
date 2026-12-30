@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Messi Goals Archive">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="/messi/asset/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/messi/asset/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/messi/asset/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/messi/asset/apple-touch-icon.png">
@@ -367,7 +367,7 @@ h2.section,.settingsCard h3{font-size:calc(18px*var(--fs,1));font-weight:700;lin
      else if(!done){num.textContent=total;el.classList.add('done');setTimeout(finish,650)}}
    requestAnimationFrame(tick);
  }
- fetch('goals.json').then(function(r){return r.json()}).then(function(d){run(Array.isArray(d)?d.length:(d.goals||[]).length)}).catch(function(){run(937)});
+ var d=window.__MESSI_GOALS__;run(d&&d.goals?d.goals.length:937);
  setTimeout(finish,4000);
 })();
 </script>
@@ -925,16 +925,17 @@ function buildSections(){
     </button></article>`).join('');
   document.querySelectorAll('[data-opponent]').forEach(b=>b.onclick=()=>{resetFilters();$('q').value=oppName(b.dataset.opponent);goList({kind:'opponent',name:b.dataset.opponent})});
 }
+<script src="/messi/goals.js"></script>
 async function loadGoals(force=false){
   if(goals.length){buildSections();render();openGoalFromHash();}
   const btn=$('refreshBtn');btn.disabled=true;btn.textContent=t().refreshing;
   try{
-    const response=await fetch('/messi/goals.json?t='+Date.now(),{cache:'no-store'});
-    if(!response.ok) throw new Error('load failed');
-    const buf=await response.arrayBuffer();
-    const u8=new Uint8Array(buf,0,2);
-    const raw=(u8[0]===0x1f&&u8[1]===0x8b)?await(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip')))).arrayBuffer():buf;
-    const data=JSON.parse(new TextDecoder().decode(raw));
+    let data=window.__MESSI_GOALS__;
+    if(!data||!Array.isArray(data.goals)){
+      const response=await fetch('/messi/goals.json?t='+Date.now(),{cache:'no-store'});
+      if(!response.ok) throw new Error('load failed');
+      data=await response.json();
+    }
     goals=data.goals||[];loadFailed=false;updatedDate=data.updated||'2026-12-26';
     buildSections();render();renderUpdateStatus();openGoalFromHash();
   }catch(e){
