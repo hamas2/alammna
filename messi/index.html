@@ -501,6 +501,7 @@ h2.section,.settingsCard h3{font-size:calc(18px*var(--fs,1));font-weight:700;lin
     <span class="playerSource" id="playerSourceNote">الفيديو من Messipedia</span>
   </div>
 </dialog>
+<script src="/messi/goals.js"></script>
 <script>
 const teamInfo={
   barcelona:{name:'برشلونة',nameEn:'Barcelona',short:'برشلونة',shortEn:'Barça',img:'/messi/asset/barcelona.jpg',years:'2004–2021',yearsEn:'2004–2021'},
@@ -925,7 +926,6 @@ function buildSections(){
     </button></article>`).join('');
   document.querySelectorAll('[data-opponent]').forEach(b=>b.onclick=()=>{resetFilters();$('q').value=oppName(b.dataset.opponent);goList({kind:'opponent',name:b.dataset.opponent})});
 }
-<script src="/messi/goals.js"></script>
 async function loadGoals(force=false){
   if(goals.length){buildSections();render();openGoalFromHash();}
   const btn=$('refreshBtn');btn.disabled=true;btn.textContent=t().refreshing;
