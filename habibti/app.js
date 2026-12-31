@@ -234,6 +234,10 @@
   song.ontimeupdate = song.onloadedmetadata = where;
 
   /* ---------- البداية ---------- */
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  var readyFonts = document.fonts ? Promise.race([document.fonts.ready, wait(1200)]) : wait(0);
   var preview = new URLSearchParams(location.search).get("preview") === G.previewKey;
-  if (preview || Date.now() >= opens) toCode(); else { $("#lock").hidden = false; clock(); }
+  readyFonts.then(function () {
+    if (preview || Date.now() >= opens) toCode(); else { $("#lock").hidden = false; clock(); }
+  });
 })();
