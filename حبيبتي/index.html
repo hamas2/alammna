@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0608">
+<meta name="robots" content="noindex">
+<title>في شي ينتظرك بين النجوم</title>
+<meta name="description" content="رسالة السنة الجديدة وصلتك">
+<meta property="og:title" content="في شي ينتظرك بين النجوم">
+<meta property="og:description" content="رسالة السنة الجديدة وصلتك">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://alammna.us.ci/حبيبتي/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="مجرة ذهبية وتاريخ 1 يناير 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alammna.us.ci/حبيبتي/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0608'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z' fill='%23eec27c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ruqaa-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="boot">
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<canvas id="fire" aria-hidden="true"></canvas>
+
+<section class="gate" id="lock" hidden>
+  <h1 class="h" id="lockTitle"></h1>
+  <div class="tiles" id="lockTiles" role="timer"></div>
+  <p class="line" id="lockLine"></p>
+</section>
+
+<section class="gate" id="code" hidden>
+  <h1 class="h" id="codeTitle"></h1>
+  <p class="line" id="codeHint"></p>
+  <div class="slots" id="slots" dir="ltr" role="img" aria-label="الرمز فاضي"></div>
+  <p class="wrong" id="wrong" role="alert"></p>
+  <div class="pad" id="pad" dir="ltr"></div>
+</section>
+
+<main id="main" hidden>
+  <section class="greet" id="greet">
+    <h1 id="greetDate" dir="ltr" lang="en"></h1>
+    <p id="greetLine"></p>
+    <a class="cue" href="#start" aria-label="كمّل لتحت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <section class="block" id="start">
+    <h2 class="h" id="startTitle"></h2>
+    <p class="since"><span id="startLine"></span> <bdi dir="ltr" id="startDate"></bdi></p>
+    <div class="orbit" id="orbit" role="timer">
+      <svg viewBox="0 0 360 360" aria-hidden="true">
+        <circle class="path far" cx="180" cy="180" r="172"/>
+        <circle class="path" cx="180" cy="180" r="138"/>
+        <g id="comet"><path d="M180 42A138 138 0 0 0 99 68.300"/><circle cx="180" cy="42" r="4.500"/></g>
+      </svg>
+      <div class="sun" data-u="0"><b></b><span></span></div>
+      <div class="planet p1" data-u="1"><b></b><span></span></div>
+      <div class="planet p2" data-u="2"><b></b><span></span></div>
+      <div class="planet p3" data-u="3"><b></b><span></span></div>
+    </div>
+    <p class="since" id="span"></p>
+  </section>
+
+  <section class="block" id="letter">
+    <h2 class="h" id="letterTitle"></h2>
+    <article class="letter" id="letterBody"></article>
+  </section>
+
+  <section class="block" id="heartSec">
+    <h2 class="h" id="heartTitle"></h2>
+    <p class="hint" id="heartHint"></p>
+    <svg id="heart" viewBox="0 0 300 284" role="group" aria-label="قلب من عشر نجوم"></svg>
+    <p class="say" id="say" aria-live="polite"></p>
+  </section>
+
+  <section class="block song" id="songSec">
+    <h2 class="h" id="songTitle"></h2>
+    <div class="disc" id="disc">
+      <span class="path-ring"><i></i></span>
+      <span class="plate"></span>
+      <canvas class="moon" id="moon" width="440" height="440" aria-hidden="true"></canvas>
+      <span class="shade"></span>
+    </div>
+    <p class="song-name" id="songName"></p>
+    <div class="progress">
+      <div class="bar" id="bar" role="slider" tabindex="0" aria-label="مكان الأغنية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <div class="times"><span id="tNow">0:00</span><span id="tAll">0:26</span></div>
+    </div>
+    <button class="play" id="play" type="button" aria-label="شغّل الأغنية"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+    <p class="hint" id="songHint" aria-live="polite"></p>
+  </section>
+</main>
+
+<div class="scroll-tip" id="scrollTip" hidden>ارفعي الشاشة للأعلى لإكمال القراءة ↑</div>
+<button class="sound" id="sound" type="button" aria-pressed="true" aria-label="الموسيقى" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
+
+<audio id="music" loop preload="auto"></audio>
+<audio id="songAudio" preload="auto"></audio>
+<script src="config.js"></script>
+<script src="galaxy.js"></script>
+<script src="fireworks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
