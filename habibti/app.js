@@ -121,9 +121,9 @@
   /* ---------- الدخول والتهنئة ---------- */
   function enter() {
     busy = true; musicPlay(); sound.hidden = false; $("#code").classList.add("leave");
-    var fonts = document.fonts ? Promise.race([document.fonts.load("400 60px RuqaaLatin", "01 Jan 2027"), wait(1500)]) : wait(0);
-    Promise.all([wait(750), fonts]).then(function () {
-      $("#code").hidden = true; $("#main").hidden = false; scrollTo(0, 0); phase = "in"; clock(); watch(); return wait(500);
+    var fonts = document.fonts ? Promise.race([document.fonts.load("400 60px RuqaaLatin", "01 Jan 2027").catch(function () {}), wait(1200)]) : wait(0);
+    Promise.all([wait(650), fonts]).then(function () {
+      $("#code").hidden = true; $("#main").hidden = false; scrollTo(0, 0); phase = "in"; try { clock(); } catch (e) {} watch(); return wait(350);
     }).then(function () {
       var litDone = false;
       function finishGreet() {

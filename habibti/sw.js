@@ -1,5 +1,5 @@
-const CACHE = "habibti-v3";
-const ASSETS = ["./", "index.html", "fonts.css", "style.css", "config.js", "app.js", "galaxy.js", "fireworks.js"];
+const CACHE = "habibti-v4";
+const ASSETS = ["./", "index.html", "fonts.css?v=4", "style.css?v=4", "config.js?v=4", "app.js?v=4", "galaxy.js?v=4", "fireworks.js?v=4"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -25,12 +25,9 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   e.respondWith(
-    caches.match(e.request).then((hit) => {
-      const net = fetch(e.request).then((res) => {
-        if (res.ok) { const cl = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cl)); }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    })
+    fetch(e.request).then((res) => {
+      if (res.ok) { const cl = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cl)); }
+      return res;
+    }).catch(() => caches.match(e.request))
   );
 });
