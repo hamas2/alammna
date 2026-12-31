@@ -55,6 +55,6 @@ window.GIFT = {
   songHint: "شغّليها والقمر يدور لكِ",
   songName: "عمرو دياب - خليك معايا",
 
-  music: "audio/music.m4a",
-  song: "audio/song.mp3"
+  music: "https://cdn.jsdelivr.net/gh/hamas2/alammna@main/habibti/audio/music.m4a",
+  song: "https://cdn.jsdelivr.net/gh/hamas2/alammna@main/habibti/audio/song.mp3"
 };

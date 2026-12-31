@@ -1,14 +1,5 @@
-const CACHE = "habibti-v2";
-const FONTS = [
-  "fonts/ruqaa-700.woff2",
-  "fonts/ruqaa-400.woff2",
-  "fonts/amiri-400.woff2",
-  "fonts/amiri-700.woff2",
-  "fonts/plex-400.woff2",
-  "fonts/plex-500.woff2",
-  "fonts/ruqaa-latin-400.woff2"
-];
-const ASSETS = ["./", "index.html", "style.css", "config.js", "app.js", "galaxy.js", "fireworks.js", ...FONTS];
+const CACHE = "habibti-v3";
+const ASSETS = ["./", "index.html", "fonts.css", "style.css", "config.js", "app.js", "galaxy.js", "fireworks.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -24,7 +15,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.includes("/fonts/")) {
+  if (url.pathname.endsWith("/fonts.css")) {
     e.respondWith(
       caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
         if (res.ok) { const cl = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cl)); }
