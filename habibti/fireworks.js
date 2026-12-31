@@ -38,13 +38,20 @@
   var clearUntil = 0, fr = 0;
   /* نقاط الكلمة من نفس خط العنوان ومكانه */
   function points(elm) {
-    var r = elm.getBoundingClientRect(), st = getComputedStyle(elm), o = document.createElement("canvas"); o.width = Math.ceil(r.width); o.height = Math.ceil(r.height);
-    var c = o.getContext("2d"); c.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily; c.textAlign = "center"; c.direction = "ltr";
-    var m = c.measureText(elm.textContent), a = m.fontBoundingBoxAscent, b = m.fontBoundingBoxDescent; c.fillText(elm.textContent, o.width / 2, (o.height + a - b) / 2);
-    var im = c.getImageData(0, 0, o.width, o.height).data, out = [], g = 2;
-    for (var yy = 0; yy < o.height; yy += g) for (var xx = 0; xx < o.width; xx += g) if (im[(yy * o.width + xx) * 4 + 3] > 120) out.push([r.left + xx, r.top + yy]);
-    for (var i = out.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, z = out[i]; out[i] = out[j]; out[j] = z; }
-    return out.slice(0, 1300);
+    try {
+      var r = elm.getBoundingClientRect(), st = getComputedStyle(elm), o = document.createElement("canvas");
+      o.width = Math.max(1, Math.ceil(r.width)); o.height = Math.max(1, Math.ceil(r.height));
+      if (!r.width || !r.height) return [];
+      var c = o.getContext("2d"); c.font = st.fontWeight + " " + st.fontSize + " " + st.fontFamily; c.textAlign = "center"; c.direction = "ltr";
+      var m = c.measureText(elm.textContent), fs = parseFloat(st.fontSize) || 48;
+      var a = m.fontBoundingBoxAscent || m.actualBoundingBoxAscent || fs * .8;
+      var b = m.fontBoundingBoxDescent || m.actualBoundingBoxDescent || fs * .2;
+      c.fillText(elm.textContent, o.width / 2, (o.height + a - b) / 2);
+      var im = c.getImageData(0, 0, o.width, o.height).data, out = [], g = 2;
+      for (var yy = 0; yy < o.height; yy += g) for (var xx = 0; xx < o.width; xx += g) if (im[(yy * o.width + xx) * 4 + 3] > 120) out.push([r.left + xx, r.top + yy]);
+      for (var i = out.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, z = out[i]; out[i] = out[j]; out[j] = z; }
+      return out.slice(0, 1300);
+    } catch (e) { return []; }
   }
   window.Fire = {
     write: function (elm, done) {

@@ -125,7 +125,10 @@
     Promise.all([wait(750), fonts]).then(function () {
       $("#code").hidden = true; $("#main").hidden = false; scrollTo(0, 0); phase = "in"; clock(); watch(); return wait(500);
     }).then(function () {
-      Fire.write($("#greetDate"), function () {
+      var litDone = false;
+      function finishGreet() {
+        if (litDone) return;
+        litDone = true;
         $("#greet").classList.add("lit");
         show();
         setTimeout(function () {
@@ -147,7 +150,9 @@
             addEventListener("scroll", hideTip, { passive: true });
           });
         }, 2100);
-      });
+      }
+      setTimeout(finishGreet, 3200);
+      try { Fire.write($("#greetDate"), finishGreet); } catch (e) { finishGreet(); }
     });
   }
   function smoothScrollTo(to, dur, done) {

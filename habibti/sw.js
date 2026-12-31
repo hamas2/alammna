@@ -1,4 +1,4 @@
-const CACHE = "habibti-v1";
+const CACHE = "habibti-v2";
 const FONTS = [
   "fonts/ruqaa-700.woff2",
   "fonts/ruqaa-400.woff2",
