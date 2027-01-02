@@ -18,10 +18,12 @@ SKIP_DIRS = {
     "node_modules",
     ".venv",
     "__pycache__",
-    "v9x4-alammna-ctrl",
 }
 
 def should_encrypt(path):
+    if "v9x4-alammna-ctrl" in path.parts:
+        return False
+
     name = path.name.lower()
 
     if path.suffix.lower() in {
