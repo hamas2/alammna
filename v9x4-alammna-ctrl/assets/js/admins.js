@@ -1,5 +1,5 @@
-import { CONFIG, sha256Hex } from './config.js';
-import { readJsonFile, saveJsonFile } from './github-api.js';
+import { CONFIG, sha256Hex } from './config.js?v=20270102b';
+import { readJsonFile, saveJsonFile } from './github-api.js?v=20270102b';
 
 export const ADMINS_FILE_PATH = 'v9x4-alammna-ctrl/data/admins.json';
 const ADMINS_STORAGE_KEY = 'alammna_active_admin_session';

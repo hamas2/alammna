@@ -5,7 +5,7 @@ import {
   saveGitHubToken,
   setActiveBranch,
   sha256Hex
-} from './config.js';
+} from './config.js?v=20270102b';
 import {
   PERMISSION_DEFS,
   authenticateAdmin,
@@ -16,14 +16,14 @@ import {
   refreshSubAdminSession,
   saveAdminSession,
   saveAdminsList
-} from './admins.js';
+} from './admins.js?v=20270102b';
 import {
   listRepoRootFiles,
   readJsonFile,
   saveJsonFile,
   testGitHubConnection
-} from './github-api.js';
-import { loadFirebaseStats, updateDailyChartRange } from './firebase-stats.js';
+} from './github-api.js?v=20270102b';
+import { loadFirebaseStats, updateDailyChartRange } from './firebase-stats.js?v=20270102b';
 
 const state = {
   session: null,

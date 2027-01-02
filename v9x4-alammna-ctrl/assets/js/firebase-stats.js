@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js';
+import { CONFIG } from './config.js?v=20270102b';
 
 let dailyChart = null;
 let weeklyChart = null;
