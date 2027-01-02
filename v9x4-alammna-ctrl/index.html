@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20270102b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270102c">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
@@ -192,9 +192,26 @@
           </article>
         </div>
 
-        <details class="more-accordion">
-          <summary>عرض المزيد: أحدث تعليقات وتقييمات المستخدمين</summary>
-          <div id="recent-reviews-list" class="reviews-grid"></div>
+        <details class="more-accordion" open>
+          <summary>التقييمات والتعليقات الكاملة (1★ إلى 5★) وإدارتها</summary>
+          <div class="accordion-body">
+            <div class="reviews-toolbar">
+              <div class="sub-pills" id="reviews-star-filter" role="group" aria-label="تصفية التقييمات">
+                <button type="button" class="sub-pill active" data-star="all">الكل</button>
+                <button type="button" class="sub-pill" data-star="5">5 ★</button>
+                <button type="button" class="sub-pill" data-star="4">4 ★</button>
+                <button type="button" class="sub-pill" data-star="3">3 ★</button>
+                <button type="button" class="sub-pill" data-star="2">2 ★</button>
+                <button type="button" class="sub-pill" data-star="1">1 ★</button>
+                <button type="button" class="sub-pill" data-star="hidden">المخفية</button>
+              </div>
+              <div class="inline-row">
+                <input type="text" id="reviews-search-input" placeholder="ابحث بالاسم أو التعليق...">
+                <button type="button" id="open-add-review-btn" class="btn btn-primary btn-sm" data-super-only="true" hidden>+ إضافة تقييم</button>
+              </div>
+            </div>
+            <div id="recent-reviews-list" class="reviews-grid mt-sm"></div>
+          </div>
         </details>
       </section>
 
@@ -525,10 +542,12 @@
             <div class="form-grid">
               <div class="field col-span-2"><label for="cfg-gh-token">مفتاح GitHub Token</label><input type="password" id="cfg-gh-token" dir="ltr"></div>
               <div class="field"><label for="cfg-gh-branch">الفرع</label><input type="text" id="cfg-gh-branch" dir="ltr" value="main"></div>
+              <div class="field col-span-2"><label for="cfg-fb-secret">مفتاح Firebase Database Secret (اختياري للتعديل المباشر على التقييمات)</label><input type="password" id="cfg-fb-secret" dir="ltr" placeholder="اتركه فارغاً لاستخدام مزامنة المستودع التلقائية"></div>
             </div>
             <div class="btn-group mt-sm">
               <button type="button" id="save-token-btn" class="btn btn-primary">حفظ في المتصفح</button>
               <button type="button" id="test-token-btn" class="btn btn-secondary">اختبار الاتصال</button>
+              <button type="button" id="export-backup-btn" class="btn btn-secondary">تصدير نسخة احتياطية (JSON)</button>
               <button type="button" id="reset-token-btn" class="btn btn-ghost">استعادة الافتراضي</button>
             </div>
           </article>
@@ -628,6 +647,36 @@
     </form>
   </dialog>
 
-  <script type="module" src="assets/js/app.js?v=20270102b"></script>
+  <!-- Review Edit / Add Modal (Super Admin) -->
+  <dialog id="review-modal" class="modal-dialog" aria-labelledby="review-modal-title">
+    <form id="review-form" method="dialog" class="modal-card">
+      <div class="modal-head">
+        <h2 id="review-modal-title">تعديل التقييم</h2>
+        <button type="button" id="close-review-modal" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <input type="hidden" id="rev-edit-id">
+      <div class="form-grid single-col">
+        <div class="field"><label for="rev-name">الاسم</label><input type="text" id="rev-name" required></div>
+        <div class="field">
+          <label for="rev-rating">عدد النجوم</label>
+          <select id="rev-rating">
+            <option value="5">5 نجوم ★★★★★</option>
+            <option value="4">4 نجوم ★★★★</option>
+            <option value="3">3 نجوم ★★★</option>
+            <option value="2">2 نجمتان ★★</option>
+            <option value="1">1 نجمة واحدة ★</option>
+          </select>
+        </div>
+        <div class="field"><label for="rev-comment">التعليق</label><textarea id="rev-comment" rows="3" required></textarea></div>
+        <label class="switch-card"><div><strong>إخفاء التقييم</strong><span>لا يظهر للعامة</span></div><input type="checkbox" id="rev-hidden" class="toggle-switch"></label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancel-review-modal" class="btn btn-ghost">إلغاء</button>
+        <button type="submit" id="save-review-btn" class="btn btn-primary">حفظ التغييرات</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/app.js?v=20270102c"></script>
 </body>
 </html>

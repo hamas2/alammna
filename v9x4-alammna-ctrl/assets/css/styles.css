@@ -373,6 +373,8 @@ button, input, select, textarea { font-family: inherit; font-size: 1rem; color: 
 .seg-btn.active { background: var(--primary); color: #fff; }
 
 /* Lists, Reviews, Admins */
+.reviews-toolbar { display: flex; flex-direction: column; gap: 0.75rem; }
+.reviews-toolbar .sub-pills { margin-bottom: 0; }
 .xtream-grid, .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 0.9rem; padding: 0.25rem; }
 .xtream-card, .row-card, .review-card {
   background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);

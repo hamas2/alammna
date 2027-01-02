@@ -22,6 +22,17 @@ export const CONFIG = {
 
 const LS_TOKEN_KEY = 'alammna_ctrl_gh_token';
 const LS_BRANCH_KEY = 'alammna_ctrl_gh_branch';
+const LS_FB_SECRET_KEY = 'alammna_ctrl_fb_secret';
+
+export function getFirebaseSecret() {
+  return (localStorage.getItem(LS_FB_SECRET_KEY) || '').trim();
+}
+
+export function saveFirebaseSecret(secret) {
+  const clean = (secret || '').trim();
+  if (clean) localStorage.setItem(LS_FB_SECRET_KEY, clean);
+  else localStorage.removeItem(LS_FB_SECRET_KEY);
+}
 
 export function getActiveBranch() {
   return localStorage.getItem(LS_BRANCH_KEY) || CONFIG.DEFAULT_BRANCH;

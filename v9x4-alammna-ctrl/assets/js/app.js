@@ -1,11 +1,13 @@
 import {
   clearSavedGitHubToken,
   getActiveBranch,
+  getFirebaseSecret,
   getGitHubToken,
+  saveFirebaseSecret,
   saveGitHubToken,
   setActiveBranch,
   sha256Hex
-} from './config.js?v=20270102b';
+} from './config.js?v=20270102c';
 import {
   PERMISSION_DEFS,
   authenticateAdmin,
@@ -16,14 +18,20 @@ import {
   refreshSubAdminSession,
   saveAdminSession,
   saveAdminsList
-} from './admins.js?v=20270102b';
+} from './admins.js?v=20270102c';
 import {
   listRepoRootFiles,
   readJsonFile,
   saveJsonFile,
   testGitHubConnection
-} from './github-api.js?v=20270102b';
-import { loadFirebaseStats, updateDailyChartRange } from './firebase-stats.js?v=20270102b';
+} from './github-api.js?v=20270102c';
+import {
+  loadFirebaseStats,
+  saveReviewChange,
+  setReviewFilters,
+  setReviewManagerContext,
+  updateDailyChartRange
+} from './firebase-stats.js?v=20270102c';
 
 const state = {
   session: null,
@@ -695,6 +703,8 @@ async function loadAllData() {
   checkGitHubPill();
   document.getElementById('cfg-gh-token').value = getGitHubToken();
   document.getElementById('cfg-gh-branch').value = getActiveBranch();
+  const fbInput = document.getElementById('cfg-fb-secret');
+  if (fbInput) fbInput.value = getFirebaseSecret();
 
   const tasks = [
     loadFirebaseStats().catch((e) => showToast(`Firebase: ${e.message}`, 'error')),
@@ -769,9 +779,21 @@ function enterApp(session, remember = true) {
   document.getElementById('auth-screen').hidden = true;
   document.getElementById('restricted-screen').hidden = true;
   document.getElementById('app-shell').hidden = false;
+  setReviewManagerContext(session.isSuper, openReviewModal);
   applyPermissions();
   loadAllData();
   startAdminHeartbeat();
+}
+
+function openReviewModal(rev = null) {
+  const modal = document.getElementById('review-modal');
+  document.getElementById('review-modal-title').textContent = rev ? 'تعديل التقييم' : 'إضافة تقييم جديد';
+  document.getElementById('rev-edit-id').value = rev ? rev.id : '';
+  document.getElementById('rev-name').value = rev ? rev.name : '';
+  document.getElementById('rev-rating').value = rev ? String(Math.max(1, Math.min(5, Math.round(rev.rating)))) : '5';
+  document.getElementById('rev-comment').value = rev ? rev.comment : '';
+  document.getElementById('rev-hidden').checked = Boolean(rev?.hidden);
+  modal.showModal();
 }
 
 // ---------- EVENTS ----------
@@ -1044,12 +1066,74 @@ function bindEvents() {
     } catch (err) { showToast(err.message, 'error'); } finally { setBusy(btn, false); }
   });
 
-  // GitHub Settings
+  // Review Filter, Search & Modal
+  document.querySelectorAll('#reviews-star-filter .sub-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#reviews-star-filter .sub-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      setReviewFilters(btn.dataset.star, undefined);
+    });
+  });
+  document.getElementById('reviews-search-input').addEventListener('input', (e) => {
+    setReviewFilters(undefined, e.target.value);
+  });
+  const revModal = document.getElementById('review-modal');
+  document.getElementById('open-add-review-btn').addEventListener('click', () => openReviewModal(null));
+  document.getElementById('close-review-modal').addEventListener('click', () => revModal.close());
+  document.getElementById('cancel-review-modal').addEventListener('click', () => revModal.close());
+  document.getElementById('review-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('save-review-btn');
+    setBusy(btn, true);
+    try {
+      const mode = await saveReviewChange({
+        id: document.getElementById('rev-edit-id').value,
+        name: document.getElementById('rev-name').value.trim(),
+        rating: Number(document.getElementById('rev-rating').value),
+        comment: document.getElementById('rev-comment').value.trim(),
+        hidden: document.getElementById('rev-hidden').checked
+      });
+      revModal.close();
+      await loadFirebaseStats();
+      showToast(mode === 'firebase' ? 'تم تحديث التقييم في Firebase مباشرة' : 'تم حفظ تعديل التقييم', 'success');
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      setBusy(btn, false);
+    }
+  });
+
+  // GitHub & Firebase Settings + Backup Export
   document.getElementById('save-token-btn').addEventListener('click', () => {
     saveGitHubToken(document.getElementById('cfg-gh-token').value);
     setActiveBranch(document.getElementById('cfg-gh-branch').value);
-    showToast('تم حفظ المفتاح في المتصفح', 'success');
+    saveFirebaseSecret(document.getElementById('cfg-fb-secret').value);
+    showToast('تم حفظ الإعدادات في المتصفح', 'success');
     checkGitHubPill();
+  });
+  document.getElementById('export-backup-btn').addEventListener('click', () => {
+    const bundle = {
+      exportedAt: new Date().toISOString(),
+      ads: state.ads,
+      playlists: state.playlists,
+      update: state.update,
+      control: state.control,
+      app_status: state.appStatus,
+      maintenance: state.maintenance,
+      telegram: state.telegram,
+      promo: state.promo,
+      codes: state.codes,
+      vip: state.vip,
+      dns: state.dns,
+      xtream: Object.fromEntries(state.xtreamData)
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `alammna-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('تم تنزيل النسخة الاحتياطية', 'success');
   });
   document.getElementById('test-token-btn').addEventListener('click', async () => {
     try { const info = await testGitHubConnection(); showToast(`متصل: ${info.fullName}`, 'success'); }
