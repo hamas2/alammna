@@ -1,16 +1,1 @@
-{
-  "source": "http://dana4kpro.com:8080/get.php?username=HassanJari&password=95f8d3d57&type=m3u_plus",
-  "live": true,
-  "movies": true,
-  "series": true,
-  "auto_detect": true,
-  "auto_update": true,
-  "read_group_title": true,
-  "read_tvg_name": true,
-  "read_tvg_logo": true,
-  "read_stream_url": true,
-  "detect_episodes": true,
-  "detect_seasons": true,
-  "preserve_urls": true,
-  "remove_duplicates": true
-}
+{"version":1,"algorithm":"AES-256-GCM","nonce":"uV+qqwU1bjSZQpKu","data":"fh/IUYNfhiJ7bEtcY3BKlswfnuYaU/xLVJrcSVb8Hz00kHno/DDCJCdu4cg6jZOecZN40aeNcSgwhodVg+Fpv57hIVPvfYNI4dv/+WgiESQgePsdzO0CO8iX4drg9ODD8tDD9upZp+43H7qWpwsiQ5quiU38H5mE2MZ0azmdr9g4fK2KeqwvML+KBnL0eff3QgOzLJj4GecJdTHukMLvEZm5W13RRozKdA1j1Ntv1F/B+dkvlj+G6yxaGXv8PDtoLw7LOwjW6uL8gxh0FI0c4VHgmHHyy90Sg+5FyRIYZ6YYZzfQ0fa/a9N54/E34UJhyIpVAf+2x6zmxgFj2wODuWxaec9A3xIEMq4Ov9gcjRled9KZZn+uSHuRUh8MEm20RikR6V3l4KgWwisdrJWGvrvHzTjNiK+RZOnADymO3mVhzxlawj+RajteQuyHPwtD/9kcTAjhXjqgFz9R0FaSnx4t9uNWm0lh8yEAlTs60lMUxpYxUggAwO6q+ciNP+WieJnfIEWkUXgDnxmqqBa7B8ST7aLwSv6XuzI3sYuiCcB6q2WOSLYvbQq9Ng=="}

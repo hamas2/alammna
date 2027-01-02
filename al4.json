@@ -1,16 +1,1 @@
-{
-  "source": "http://vipxtv.net:80/get.php?username=hamdye0312&password=elsaqqah1222&type=m3u_plus",
-  "live": true,
-  "movies": true,
-  "series": true,
-  "auto_detect": true,
-  "auto_update": true,
-  "read_group_title": true,
-  "read_tvg_name": true,
-  "read_tvg_logo": true,
-  "read_stream_url": true,
-  "detect_episodes": true,
-  "detect_seasons": true,
-  "preserve_urls": true,
-  "remove_duplicates": true
-}
+{"version":1,"algorithm":"AES-256-GCM","nonce":"vXc8chLCXcoSTduB","data":"zZrwb+JiJI6rPC/rUwg5Q2SWj0j7NX6wds4qUUMFz91jFo2iUvCLcjusNU7N223dsljTOrrdkHXQlthOnFjMWYOcFpZyVc2UFv6vw/MDqmRl2N4Br4Djv5szEq5KvZLvhjhXULpebEqEYMmJLdDkhW/VBQ2lbQFHEj2N1d/rnfVxVE2ETFOfWAW2zV053JtL5ICqIKCm63CKq2vcSJBGgDZbtRHG5rjPZDP+eRPa3auaDPR1x6bZHiFMxICSIYiqFYbB45SWYuUbctrycZI45ICjzFSjHaH3eutcTKBk1JgeCseP+LuJv1N294chG1Uph9Tp7OZl9sGGpFiBMPbDnJXIl1xwC1Tnb4Z3NbcQDrqdHS1S0SkRorBwTukqe5DEmCKQ3dN3bm+NMpRtQl7/erksqNfzqL9b0VF0TMDVuxMXbjlnyKKJPVMUsqNYPinVFtlPztDJJLperF0JHsAi/UC8C/pG/MkWPj7VowDmDL5ij7aNJ6M8giFSWVjupYQDhrzujb+2qq5uMzZDSyOEswHSA/U0kQcR+PAj8yJsa9jwVbzr5gR0qofi7pEQnOl0chH/pub6CxcbV8Oj"}

@@ -1,16 +1,1 @@
-{
-  "source": "http://t77ert.top:8080/get.php?username=Simo070326&password=4p83XFqLdiXTzOr&type=m3u_plus",
-  "live": true,
-  "movies": true,
-  "series": true,
-  "auto_detect": true,
-  "auto_update": true,
-  "read_group_title": true,
-  "read_tvg_name": true,
-  "read_tvg_logo": true,
-  "read_stream_url": true,
-  "detect_episodes": true,
-  "detect_seasons": true,
-  "preserve_urls": true,
-  "remove_duplicates": true
-}
+{"version":1,"algorithm":"AES-256-GCM","nonce":"7clp43HWlhNh1H7X","data":"dhbkbqzcUBPNEnJQ8zV68piY3FLfhB4EJeG/4VrfOCcbkrywYtlJRwikiy06stDlrAUcRFnhKBdhcZ8htCum2C8JtmbEqIyiZKjk5cD36n5xUEeQyBXvmiFncg2Q++JWWPhfbpiEmmMKhOkZGLbC1y4C1fdNzzyHUtYwsaGSWZifXYk5GFBVD23ZHZC+7dA16H4sRmHRZKsReWLFDhpq6LAj3/9jbNQU+tvcsjj6q68muwZTaCQKGrD6agm2jlyTMVfaZ9pAMDwf5g+ubDTFPbUJBduL/pwHs9cY3aGljP3BkRBEHvYZZtYXMdAVrT+fH7GQREvl5HeAwq8fucqpgNBRnzKd7ujgjrPnqTrB9qIlbMnK1MPYejzkZa9BuHaD3iED3F23wc8u84ewyYhgka9Y7uJ0l4H0q8yaNv4gUiVmEAD+Hb+6s72NKHvweNyAoi9Q4ozz6089tzB92oUhbkz/1dUvIc9QKToq1a7Lo/kkjnXQ/qyOOHM6Bv8g2bvGrGyApfbidrh2Q/ZWoAUZ2G3epBSJHD93Omw1lg9/HPC1LfLAVaq0wqtMw1gbt+cz"}

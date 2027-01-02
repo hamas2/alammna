@@ -1,16 +1,1 @@
-{
-  "source": "http://servx.pro:80/get.php?username=0372625282samir&password=92626267222samir&type=m3u_plus",
-  "live": true,
-  "movies": true,
-  "series": true,
-  "auto_detect": true,
-  "auto_update": true,
-  "read_group_title": true,
-  "read_tvg_name": true,
-  "read_tvg_logo": true,
-  "read_stream_url": true,
-  "detect_episodes": true,
-  "detect_seasons": true,
-  "preserve_urls": true,
-  "remove_duplicates": true
-}
+{"version":1,"algorithm":"AES-256-GCM","nonce":"2uTdfG81Qo+eGzyK","data":"65842Fp3YWU4wP36lcj2r1QXb1dEw+RsO/glJ7n9qmhOHnjwkqJ8ZBFoEXsFIOtkznGF3nJHlqK9s802m2zfSCjzPzpjxt/uyGS9MNZ22Dve5HKjPk/hfJJd+9eeAmW7I/yHsGFSrKwPIR2OA0bYGC94xv0kgd8k2XHuKo7R+aY8LdqT+HI0oZRzc21D9caVfDstsH7fRzvtaVhEqH10tc7/shh6iwvloEqDGRHXK8gGQ8DvIhXhrAChEOW2YihsCokl4mbQsgwAFBo4ayfGsorZvWpT03HmmOE18hhlzUrFxL9tRmqtA9r54z6WHUnF/ac4BuxwDCVyHjHH6RXc9cntnVMqnCpwo5pemGM59NtQahhpqsSUCQv65RrEsudHMe0F1A1ETT77UU6BpygFv1OldBNTF4rXrCRPyj0vEZXIBkav+q80gEy9X1em9Rg6kfq5d+/52K4YekODIvRCg6G+HGsEJUjwFQQzqQyQexDiyYMari0xnxlTLFO584XZrPx0EJGyvqBEjXfEI8Z9ntuwIt+5yA4gDRWdu0qqPkWQ04GXjK6xobJzc+C7TW9f"}
