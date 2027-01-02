@@ -1,1 +1,16 @@
-{"version":1,"algorithm":"AES-256-GCM","nonce":"iydsPoBm8iaL/52G","data":"km7G1OgKB9e53n7C/W68SBNbwcE+d2VnlK9IM2mG+7U/HDQhsCwcNAaWqs9wDvlsgTCdRzXM5Tcl97mvth0pWTU13HP/w5ZF1rQcQcGI4J5eLY4uLh4tR9hIlSju/NYmjD+D6pdk8fYXVQqeDzBsXWNcYr42uB/MUNndL6cPNUpybyLKsKcPpFeEOlBZnS2PYPsDZSWXrvY+2Mi4kKlcV5xG7hcP+FH73McIb+jpjrUtu/YZ2L734xabU7zLcrws7JQGo7G7W6OyiBfT+TWvB1eltBNQeak7LA3zawIvlw7DEoj1b3HaVa9tdhRh+oszvN/EBCuDOv0Y51Nle4sYg8kBWd8HNEmflO8JjGeLZtCAguWicDxoThqVLdTpsiREuqoim5WYnT02n6fEtXlld4IXE8Bqkcw+wznQdmfG2ADAt+3xq4ip+BbdU60hg0loESgGqWSqsKgcC7ID8ypl7VxeRUomFNPdwq5U1tfq9gl0b5uZ1ATvopziAHOwGrjPTR6JKdcJo7F8uN9pP/UrnYzShJaEos45pbdQ7V+BFZfqRLwfy01xfgPk1A=="}
+{
+  "source": "http://tvtop4k.pro:80/get.php?username=5442106844&password=7330328527&type=m3u_plus",
+  "live": true,
+  "movies": true,
+  "series": true,
+  "auto_detect": true,
+  "auto_update": true,
+  "read_group_title": true,
+  "read_tvg_name": true,
+  "read_tvg_logo": true,
+  "read_stream_url": true,
+  "detect_episodes": true,
+  "detect_seasons": true,
+  "preserve_urls": true,
+  "remove_duplicates": true
+}
