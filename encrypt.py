@@ -18,6 +18,7 @@ SKIP_DIRS = {
     "node_modules",
     ".venv",
     "__pycache__",
+    "v9x4-alammna-ctrl",
 }
 
 def should_encrypt(path):
