@@ -1,4 +1,4 @@
-import { CONFIG, getActiveBranch, getGitHubToken } from './config.js?v=20270102c';
+import { CONFIG, getActiveBranch, getGitHubToken } from './config.js?v=20270102d';
 
 const shaCache = new Map();
 

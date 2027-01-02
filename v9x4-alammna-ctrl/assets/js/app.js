@@ -7,35 +7,39 @@ import {
   saveGitHubToken,
   setActiveBranch,
   sha256Hex
-} from './config.js?v=20270102c';
+} from './config.js?v=20270102d';
 import {
   PERMISSION_DEFS,
   authenticateAdmin,
   clearAdminSession,
   defaultPermissions,
+  fetchAdminDevices,
   fetchAdminsList,
   getSavedAdminSession,
   refreshSubAdminSession,
+  registerDeviceSession,
+  saveAdminDevices,
   saveAdminSession,
   saveAdminsList
-} from './admins.js?v=20270102c';
+} from './admins.js?v=20270102d';
 import {
   listRepoRootFiles,
   readJsonFile,
   saveJsonFile,
   testGitHubConnection
-} from './github-api.js?v=20270102c';
+} from './github-api.js?v=20270102d';
 import {
   loadFirebaseStats,
   saveReviewChange,
   setReviewFilters,
   setReviewManagerContext,
   updateDailyChartRange
-} from './firebase-stats.js?v=20270102c';
+} from './firebase-stats.js?v=20270102d';
 
 const state = {
   session: null,
   admins: [],
+  adminDevices: [],
   ads: null,
   playlists: null,
   update: null,
@@ -228,10 +232,12 @@ function renderAdminsList() {
     if (adm.restricted) status.style.color = '#fca5a5';
     head.append(title, status);
 
+    const devCount = state.adminDevices.filter((d) => d.adminId === adm.id).length;
+    const onlineCount = state.adminDevices.filter((d) => d.adminId === adm.id && (Date.now() - (d.lastSeen || 0)) < 90000).length;
     const permCount = Object.values(adm.permissions || {}).filter(Boolean).length;
     const meta = document.createElement('div');
     meta.className = 'panel-desc';
-    meta.textContent = `الكود: ${adm.code || '—'} • الصلاحيات المفعلة: ${permCount} من ${PERMISSION_DEFS.length}`;
+    meta.textContent = `الكود: ${adm.code || '—'} • الصلاحيات: ${permCount}/${PERMISSION_DEFS.length} • الأجهزة: ${devCount} (متصل الآن: ${onlineCount})`;
 
     const actions = document.createElement('div');
     actions.className = 'btn-group';
@@ -259,6 +265,98 @@ function renderAdminsList() {
 
     actions.append(editBtn, delBtn);
     card.append(head, meta, actions);
+    container.appendChild(card);
+  });
+}
+
+function renderAdminDevicesList() {
+  const container = document.getElementById('admin-devices-list');
+  const summaryEl = document.getElementById('devices-summary-label');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const devices = state.adminDevices || [];
+  const onlineNow = devices.filter((d) => (Date.now() - (d.lastSeen || 0)) < 90000).length;
+  const incognitoCount = devices.filter((d) => d.isIncognito).length;
+  if (summaryEl) {
+    summaryEl.textContent = `إجمالي الأجهزة المسجلة: ${devices.length} • متصل الآن: ${onlineNow} • متصفح مخفي: ${incognitoCount}`;
+  }
+
+  if (!devices.length) {
+    container.innerHTML = '<div class="empty-state">لا توجد أجهزة مسجلة بعد.</div>';
+    return;
+  }
+
+  devices.forEach((dev) => {
+    const isOnline = (Date.now() - (dev.lastSeen || 0)) < 90000;
+    const card = document.createElement('article');
+    card.className = 'xtream-card';
+    if (dev.blocked) card.style.borderColor = 'rgba(239, 68, 68, 0.55)';
+
+    const head = document.createElement('div');
+    head.className = 'xtream-card-head';
+    const title = document.createElement('strong');
+    title.textContent = `${dev.adminName || dev.adminId} (${dev.os} • ${dev.browser})`;
+    const badge = document.createElement('span');
+    badge.className = 'xtream-badge';
+    badge.textContent = dev.blocked ? 'محظور' : isOnline ? 'متصل الآن' : 'غير متصل';
+    if (dev.blocked) badge.style.color = '#fca5a5';
+    else if (isOnline) badge.style.color = '#86efac';
+    head.append(title, badge);
+
+    const details = document.createElement('div');
+    details.className = 'panel-desc';
+    const lastStr = dev.lastSeen ? new Date(dev.lastSeen).toLocaleString('ar-IQ', { hour12: true }) : '—';
+    details.innerHTML = `
+      <div>الوضع: <strong>${dev.isIncognito ? 'متصفح مخفي / خاص 🕵️' : 'متصفح عادي'}</strong> • الشاشة: <bdi>${dev.screen || '—'}</bdi></div>
+      <div>IP: <bdi>${dev.ip || '—'}</bdi> • المعرف: <bdi>${dev.deviceId}</bdi></div>
+      <div>آخر نشاط: ${lastStr}</div>
+      ${dev.blocked && dev.blockMessage ? `<div style="color:#fca5a5">سبب الحظر: ${dev.blockMessage}</div>` : ''}
+    `;
+
+    card.append(head, details);
+
+    if (!dev.isSuper) {
+      const actions = document.createElement('div');
+      actions.className = 'btn-group';
+
+      const blockBtn = document.createElement('button');
+      blockBtn.type = 'button';
+      blockBtn.className = dev.blocked ? 'btn btn-secondary btn-sm' : 'btn btn-danger btn-sm';
+      blockBtn.textContent = dev.blocked ? 'فك الحظر' : 'حظر وتقييد الجهاز';
+      blockBtn.addEventListener('click', async () => {
+        if (dev.blocked) {
+          dev.blocked = false;
+          dev.blockMessage = '';
+          await saveAdminDevices(state.adminDevices);
+          renderAdminDevicesList();
+          showToast('تم فك الحظر عن الجهاز', 'success');
+        } else {
+          document.getElementById('devblock-id').value = dev.deviceId;
+          document.getElementById('devblock-admin-id').value = dev.adminId;
+          document.getElementById('devblock-msg').value = 'تم حظر هذا الجهاز من الوصول للوحة التحكم.';
+          document.getElementById('device-block-modal').showModal();
+        }
+      });
+
+      const kickBtn = document.createElement('button');
+      kickBtn.type = 'button';
+      kickBtn.className = 'btn btn-ghost btn-sm';
+      kickBtn.textContent = 'طرد وحذف الجلسة';
+      kickBtn.addEventListener('click', async () => {
+        state.adminDevices = state.adminDevices.filter(
+          (x) => !(x.deviceId === dev.deviceId && x.adminId === dev.adminId)
+        );
+        await saveAdminDevices(state.adminDevices);
+        renderAdminDevicesList();
+        renderAdminsList();
+        showToast('تم طرد الجهاز وسيتم تسجيل خروجه فوراً', 'success');
+      });
+
+      actions.append(blockBtn, kickBtn);
+      card.appendChild(actions);
+    }
+
     container.appendChild(card);
   });
 }
@@ -722,7 +820,14 @@ async function loadAllData() {
   ];
 
   if (state.session?.isSuper) {
-    tasks.push(fetchAdminsList().then((list) => { state.admins = list; renderAdminsList(); }));
+    tasks.push(
+      Promise.all([fetchAdminsList(), fetchAdminDevices()]).then(([list, devs]) => {
+        state.admins = list;
+        state.adminDevices = devs;
+        renderAdminsList();
+        renderAdminDevicesList();
+      })
+    );
   }
 
   const xtreamPromise = listRepoRootFiles()
@@ -751,8 +856,8 @@ function startAdminHeartbeat() {
 
   state.pollTimer = setInterval(async () => {
     const check = await refreshSubAdminSession(state.session);
-    if (check.status === 'deleted') {
-      logoutAll('تم حذف حسابك من قبل المشرف الأساسي.');
+    if (check.status === 'deleted' || check.status === 'kicked') {
+      logoutAll(check.status === 'kicked' ? 'تم طرد هذا الجهاز من قبل المشرف الأساسي.' : 'تم حذف حسابك من قبل المشرف الأساسي.');
       return;
     }
     if (check.status === 'restricted') {
@@ -766,9 +871,16 @@ function startAdminHeartbeat() {
   }, 20000);
 }
 
-function enterApp(session, remember = true) {
+async function enterApp(session, remember = true) {
   state.session = session;
   saveAdminSession(session, remember);
+
+  const devCheck = await registerDeviceSession(session).catch(() => ({ blocked: false }));
+  if (devCheck.blocked && !session.isSuper) {
+    showRestrictedScreen(devCheck.blockMessage);
+    startAdminHeartbeat();
+    return;
+  }
 
   if (session.restricted && !session.isSuper) {
     showRestrictedScreen(session.restrictionMessage);
@@ -844,6 +956,32 @@ function bindEvents() {
       btn.classList.add('active');
       updateDailyChartRange(Number(btn.dataset.days) || 14);
     });
+  });
+
+  // Device block modal & refresh devices
+  const devModal = document.getElementById('device-block-modal');
+  document.getElementById('close-devblock-modal').addEventListener('click', () => devModal.close());
+  document.getElementById('cancel-devblock-modal').addEventListener('click', () => devModal.close());
+  document.getElementById('refresh-devices-btn').addEventListener('click', async () => {
+    state.adminDevices = await fetchAdminDevices();
+    renderAdminDevicesList();
+    renderAdminsList();
+    showToast('تم تحديث قائمة الأجهزة', 'success');
+  });
+  document.getElementById('device-block-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const devId = document.getElementById('devblock-id').value;
+    const admId = document.getElementById('devblock-admin-id').value;
+    const msg = document.getElementById('devblock-msg').value.trim();
+    const target = state.adminDevices.find((d) => d.deviceId === devId && d.adminId === admId);
+    if (target) {
+      target.blocked = true;
+      target.blockMessage = msg;
+      await saveAdminDevices(state.adminDevices);
+      renderAdminDevicesList();
+      showToast('تم حظر الجهاز وتقييده بنجاح', 'success');
+    }
+    devModal.close();
   });
 
   // Admin modal

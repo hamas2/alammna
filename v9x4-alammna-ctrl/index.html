@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20270102c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270102d">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
@@ -568,6 +568,19 @@
             <div class="empty-state">لا يوجد أدمنية مضافون بعد.</div>
           </div>
         </article>
+
+        <article class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2>الأجهزة والجلسات المسجلة (بما فيها المتصفح المخفي)</h2>
+              <p class="panel-desc" id="devices-summary-label">متابعة الأجهزة المتصلة لكل كود وحظر أو طرد أي جهاز</p>
+            </div>
+            <button type="button" id="refresh-devices-btn" class="btn btn-secondary btn-sm">تحديث الأجهزة</button>
+          </div>
+          <div id="admin-devices-list" class="xtream-grid">
+            <div class="empty-state">لا توجد جلسات مسجلة بعد.</div>
+          </div>
+        </article>
       </section>
     </main>
 
@@ -677,6 +690,28 @@
     </form>
   </dialog>
 
-  <script type="module" src="assets/js/app.js?v=20270102c"></script>
+  <!-- Block Specific Device Modal -->
+  <dialog id="device-block-modal" class="modal-dialog" aria-labelledby="device-block-title">
+    <form id="device-block-form" method="dialog" class="modal-card">
+      <div class="modal-head">
+        <h2 id="device-block-title">حظر وتقييد جهاز محدد</h2>
+        <button type="button" id="close-devblock-modal" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <input type="hidden" id="devblock-id">
+      <input type="hidden" id="devblock-admin-id">
+      <div class="form-grid single-col">
+        <div class="field">
+          <label for="devblock-msg">رسالة الحظر التي تظهر لهذا الجهاز</label>
+          <textarea id="devblock-msg" rows="3" required placeholder="تم حظر هذا الجهاز من الوصول إلى لوحة التحكم."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancel-devblock-modal" class="btn btn-ghost">إلغاء</button>
+        <button type="submit" class="btn btn-danger">تأكيد حظر الجهاز</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/app.js?v=20270102d"></script>
 </body>
 </html>

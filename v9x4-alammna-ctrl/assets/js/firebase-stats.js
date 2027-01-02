@@ -1,5 +1,5 @@
-import { CONFIG, getFirebaseSecret } from './config.js?v=20270102c';
-import { readJsonFile, saveJsonFile } from './github-api.js?v=20270102c';
+import { CONFIG, getFirebaseSecret } from './config.js?v=20270102d';
+import { readJsonFile, saveJsonFile } from './github-api.js?v=20270102d';
 
 const OVERRIDES_PATH = 'v9x4-alammna-ctrl/data/reviews_overrides.json';
 

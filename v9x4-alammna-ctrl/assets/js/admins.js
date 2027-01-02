@@ -1,8 +1,10 @@
-import { CONFIG, sha256Hex } from './config.js?v=20270102c';
-import { readJsonFile, saveJsonFile } from './github-api.js?v=20270102c';
+import { CONFIG, sha256Hex } from './config.js?v=20270102d';
+import { readJsonFile, saveJsonFile } from './github-api.js?v=20270102d';
 
 export const ADMINS_FILE_PATH = 'v9x4-alammna-ctrl/data/admins.json';
+export const DEVICES_FILE_PATH = 'v9x4-alammna-ctrl/data/admin_devices.json';
 const ADMINS_STORAGE_KEY = 'alammna_active_admin_session';
+const DEVICE_ID_STORAGE_KEY = 'alammna_device_fp_id';
 
 export const PERMISSION_DEFS = [
   { key: 'stats', label: 'قسم الإحصائيات والرسوم' },
@@ -55,6 +57,79 @@ function xorDecode(b64) {
   return new TextDecoder('utf-8').decode(bytes);
 }
 
+export function getOrCreateDeviceId() {
+  let id = '';
+  try {
+    id = localStorage.getItem(DEVICE_ID_STORAGE_KEY) || '';
+  } catch {}
+  if (!id) {
+    id = sessionStorage.getItem(DEVICE_ID_STORAGE_KEY) || '';
+  }
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+    try { localStorage.setItem(DEVICE_ID_STORAGE_KEY, id); } catch {}
+    sessionStorage.setItem(DEVICE_ID_STORAGE_KEY, id);
+  }
+  return id;
+}
+
+function detectBrowserAndOS() {
+  const ua = navigator.userAgent || '';
+  let os = 'غير معروف';
+  if (/Android/i.test(ua)) os = 'Android';
+  else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+  else if (/Windows/i.test(ua)) os = 'Windows';
+  else if (/Mac OS X/i.test(ua)) os = 'macOS';
+  else if (/Linux/i.test(ua)) os = 'Linux';
+
+  let browser = 'متصفح آخر';
+  if (/Edg\//i.test(ua)) browser = 'Edge';
+  else if (/OPR\//i.test(ua)) browser = 'Opera';
+  else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+  else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+  else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+  return { os, browser };
+}
+
+async function detectIncognito() {
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      const { quota } = await navigator.storage.estimate();
+      // Private/Incognito tabs typically report a much smaller temporary quota (< 120MB)
+      if (quota && quota < 120 * 1024 * 1024) return true;
+    }
+  } catch {}
+  return false;
+}
+
+async function fetchPublicIp() {
+  try {
+    const res = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+    if (res.ok) {
+      const d = await res.json();
+      return d.ip || '';
+    }
+  } catch {}
+  return '';
+}
+
+export async function collectDeviceInfo() {
+  const deviceId = getOrCreateDeviceId();
+  const { os, browser } = detectBrowserAndOS();
+  const [isIncognito, ip] = await Promise.all([detectIncognito(), fetchPublicIp()]);
+  return {
+    deviceId,
+    os,
+    browser,
+    isIncognito,
+    ip: ip || 'غير متاح',
+    screen: `${window.screen?.width || 0}x${window.screen?.height || 0}`,
+    lang: navigator.language || 'ar',
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+  };
+}
+
 export async function fetchAdminsList() {
   try {
     const raw = await readJsonFile(ADMINS_FILE_PATH);
@@ -70,11 +145,68 @@ export async function fetchAdminsList() {
 
 export async function saveAdminsList(admins) {
   const payload = xorEncode(JSON.stringify({ admins, updatedAt: Date.now() }));
-  await saveJsonFile(
-    ADMINS_FILE_PATH,
-    { version: 1, payload },
-    'Update admin permissions vault'
+  await saveJsonFile(ADMINS_FILE_PATH, { version: 1, payload }, 'Update admin permissions vault');
+}
+
+export async function fetchAdminDevices() {
+  try {
+    const raw = await readJsonFile(DEVICES_FILE_PATH);
+    if (raw && typeof raw.payload === 'string') {
+      const parsed = JSON.parse(xorDecode(raw.payload));
+      return Array.isArray(parsed.devices) ? parsed.devices : [];
+    }
+    return Array.isArray(raw?.devices) ? raw.devices : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveAdminDevices(devices) {
+  const payload = xorEncode(JSON.stringify({ devices, updatedAt: Date.now() }));
+  await saveJsonFile(DEVICES_FILE_PATH, { version: 1, payload }, 'Update admin devices tracker');
+}
+
+export async function registerDeviceSession(session) {
+  if (!session) return { blocked: false };
+  const info = await collectDeviceInfo();
+  const devices = await fetchAdminDevices();
+  const now = Date.now();
+  const existingIdx = devices.findIndex(
+    (d) => d.deviceId === info.deviceId && d.adminId === session.id
   );
+
+  if (existingIdx !== -1) {
+    const existing = devices[existingIdx];
+    if (existing.blocked && !session.isSuper) {
+      return {
+        blocked: true,
+        blockMessage: existing.blockMessage || 'تم حظر هذا الجهاز من الوصول للوحة التحكم.'
+      };
+    }
+    devices[existingIdx] = {
+      ...existing,
+      ...info,
+      adminId: session.id,
+      adminName: session.name,
+      isSuper: Boolean(session.isSuper),
+      lastSeen: now
+    };
+  } else {
+    devices.unshift({
+      ...info,
+      adminId: session.id,
+      adminName: session.name,
+      isSuper: Boolean(session.isSuper),
+      firstSeen: now,
+      lastSeen: now,
+      blocked: false,
+      blockMessage: ''
+    });
+  }
+
+  // Keep latest 100 device records
+  await saveAdminDevices(devices.slice(0, 100)).catch(() => {});
+  return { blocked: false };
 }
 
 export async function authenticateAdmin(inputCode) {
@@ -139,11 +271,32 @@ export function clearAdminSession() {
 
 export async function refreshSubAdminSession(currentSession) {
   if (!currentSession || currentSession.isSuper) return { status: 'ok', session: currentSession };
-  const admins = await fetchAdminsList();
+  const deviceId = getOrCreateDeviceId();
+  const [admins, devices] = await Promise.all([fetchAdminsList(), fetchAdminDevices()]);
+
   const found = admins.find((a) => a.id === currentSession.id);
-  if (!found) {
-    return { status: 'deleted' };
+  if (!found) return { status: 'deleted' };
+
+  const dev = devices.find((d) => d.deviceId === deviceId && d.adminId === currentSession.id);
+  if (dev && dev.blocked) {
+    return {
+      status: 'restricted',
+      session: {
+        ...currentSession,
+        restricted: true,
+        restrictionMessage: dev.blockMessage || 'تم حظر هذا الجهاز من قبل المشرف الأساسي.'
+      }
+    };
   }
+  if (!dev) {
+    // Device was kicked/deleted by Super Admin
+    return { status: 'kicked' };
+  }
+
+  // Update lastSeen heartbeat silently
+  dev.lastSeen = Date.now();
+  saveAdminDevices(devices).catch(() => {});
+
   const updated = {
     id: found.id,
     name: found.name,
